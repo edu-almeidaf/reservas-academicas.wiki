@@ -1,90 +1,61 @@
-## Requisitos Não Funcionais
+## Requisitos Funcionais
 
-### Requisitos de Processo
-
-| Identificador | RNF01 |
+| Identificador | RF01 |
 | :--- | :--- |
-| **Nome** | Desenvolvimento |
-| **Descrição** | O sistema será desenvolvido utilizando uma abordagem ágil e iterativa, permitindo a evolução gradual das funcionalidades e ajustes baseados no feedback dos usuários. |
+| **Nome** | Fazer Login |
+| **Descrição** | Permite que o usuário acesse o sistema utilizando seu e-mail acadêmico e senha, disponibilizando as funcionalidades correspondentes ao seu perfil. |
+| **Atores** | Discentes, Docentes e Técnicos. |
 
-### Requisitos de Produto
-
-#### Desempenho e Disponibilidade
-
-| Identificador | RNF02 |
+| Identificador | RF02 |
 | :--- | :--- |
-| **Nome** | Tempo de Resposta |
-| **Descrição** | As consultas de disponibilidade e as operações de confirmação de reserva devem apresentar tempo de resposta inferior a 3 segundos em condições normais de conexão. |
+| **Nome** | Solicitar Nova Reserva |
+| **Descrição** | Permite solicitar a utilização de um ambiente, subdivisão ou equipamento para uma determinada data, horário e atividade.<br><br>A reserva poderá contemplar o ambiente completo ou apenas uma de suas subdivisões, conforme a configuração do recurso. |
+| **Atores** | Discentes, Docentes e Técnicos. |
 
-| Identificador | RNF03 |
+| Identificador | RF03 |
 | :--- | :--- |
-| **Nome** | Concorrência |
-| **Descrição** | O sistema deve suportar múltiplos usuários realizando consultas e solicitações simultaneamente, principalmente durante períodos de maior demanda, como o início do semestre letivo. |
+| **Nome** | Assinar Termo de Uso |
+| **Descrição** | Permite que o usuário registre sua concordância com as regras institucionais e assuma responsabilidade pelo uso do recurso solicitado. |
+| **Atores** | Discentes, Docentes e Técnicos. |
 
-| Identificador | RNF04 |
+| Identificador | RF04 |
 | :--- | :--- |
-| **Nome** | Disponibilidade |
-| **Descrição** | O sistema deve apresentar disponibilidade mínima de 99%, exceto durante períodos de manutenção programada. |
+| **Nome** | Analisar Solicitações |
+| **Descrição** | Permite visualizar os detalhes de uma solicitação pendente e registrar sua aprovação ou rejeição. |
+| **Atores** | Docentes e Técnicos. |
 
-#### Segurança
-
-| Identificador | RNF05 |
+| Identificador | RF05 |
 | :--- | :--- |
-| **Nome** | Autenticação Institucional |
-| **Descrição** | O sistema deve, preferencialmente, permitir integração com serviços institucionais de autenticação, como LDAP ou Active Directory, utilizando as credenciais acadêmicas já existentes. |
+| **Nome** | Cancelar Reserva |
+| **Descrição** | Permite cancelar uma reserva pendente ou confirmada, liberando o período reservado para novas solicitações. |
+| **Atores** | Discentes, Docentes e Técnicos. |
 
-| Identificador | RNF06 |
+| Identificador | RF06 |
 | :--- | :--- |
-| **Nome** | Controle de Acesso |
-| **Descrição** | O sistema deve implementar controle de acesso baseado em perfis de usuário, garantindo que funcionalidades administrativas sejam acessíveis apenas por usuários autorizados. |
+| **Nome** | Cadastrar Item |
+| **Descrição** | Permite cadastrar novos ambientes, equipamentos ou subdivisões para utilização no sistema. |
+| **Atores** | Técnicos. |
 
-| Identificador | RNF07 |
+| Identificador | RF07 |
 | :--- | :--- |
-| **Nome** | Auditoria |
-| **Descrição** | Ações críticas, como aprovação, rejeição, cancelamento e exclusão de recursos, devem gerar registros de auditoria contendo o usuário responsável, data, horário e ação realizada. |
+| **Nome** | Editar Item |
+| **Descrição** | Permite atualizar informações, regras, disponibilidade e demais características de um ambiente ou recurso existente. |
+| **Atores** | Técnicos. |
 
-### Usabilidade
-
-| Identificador | RNF08 |
+| Identificador | RF08 |
 | :--- | :--- |
-| **Nome** | Responsividade |
-| **Descrição** | A interface deve se adaptar a diferentes tamanhos de tela, permitindo o uso do sistema em computadores, tablets e smartphones sem perda significativa de funcionalidade. |
+| **Nome** | Inativar Item |
+| **Descrição** | Permite suspender temporariamente a disponibilidade de um ambiente ou recurso para novas reservas, mantendo seu histórico de utilização. |
+| **Atores** | Técnicos. |
 
-| Identificador | RNF09 |
+| Identificador | RF09 |
 | :--- | :--- |
-| **Nome** | Identidade Visual |
-| **Descrição** | A interface deve seguir o manual de identidade visual da instituição, incluindo padrões de cores, tipografia, logotipos e demais elementos definidos pela UTFPR. |
+| **Nome** | Desativar Item |
+| **Descrição** | Permite retirar permanentemente um ambiente ou recurso da disponibilidade para novas reservas, preservando seu histórico no sistema. |
+| **Atores** | Técnicos. |
 
-| Identificador | RNF10 |
+| Identificador | RF10 |
 | :--- | :--- |
-| **Nome** | Feedback do Sistema |
-| **Descrição** | O sistema deve apresentar mensagens claras e imediatas para informar o resultado das ações realizadas pelo usuário.<br><br>**Exemplos:**<br><ul><li>Reserva solicitada com sucesso.</li><li>Reserva cancelada com sucesso.</li><li>Horário indisponível para reserva.</li><li>Antecedência mínima não respeitada.</li></ul> |
-
-| Identificador | RNF11 |
-| :--- | :--- |
-| **Nome** | Acessibilidade |
-| **Descrição** | O sistema deve seguir, sempre que possível, as diretrizes de acessibilidade da WCAG e oferecer compatibilidade com tecnologias assistivas. Também poderá integrar ferramentas de acessibilidade, como o VLibras. |
-
-### Requisitos Externos
-
-| Identificador | RNF12 |
-| :--- | :--- |
-| **Nome** | Conformidade com a LGPD |
-| **Descrição** | O tratamento de dados pessoais deve estar em conformidade com a Lei Geral de Proteção de Dados (LGPD), garantindo segurança, privacidade e utilização adequada das informações dos usuários. |
-
-| Identificador | RNF13 |
-| :--- | :--- |
-| **Nome** | Regimento Institucional |
-| **Descrição** | As regras de negócio relacionadas a prazos, prioridades, permissões e utilização dos ambientes devem estar de acordo com os regulamentos internos da instituição. |
-
-| Identificador | RNF14 |
-| :--- | :--- |
-| **Nome** | Compatibilidade |
-| **Descrição** | O sistema deve ser compatível com versões atuais dos principais navegadores:<br><ul><li>Google Chrome</li><li>Mozilla Firefox</li><li>Microsoft Edge</li><li>Safari</li></ul> |
-
-## Requisitos Técnicos
-
-| Categoria | Detalhes |
-| :--- | :--- |
-| **Tecnologias Utilizadas** | <ul><li>**PHP:** utilizado no desenvolvimento da aplicação e das regras de negócio.</li><li>**MySQL:** utilizado para armazenar e organizar os dados do sistema.</li></ul> |
-| **Justificativa** | Essas tecnologias foram escolhidas por serem amplamente utilizadas no desenvolvimento web, possuírem boa integração entre si e oferecerem estabilidade e facilidade de manutenção. |
+| **Nome** | Excluir Item |
+| **Descrição** | Permite remover definitivamente um ambiente ou recurso que nunca tenha sido utilizado em uma reserva. |
+| **Atores** | Técnicos. |
