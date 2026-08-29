@@ -1,20 +1,9 @@
-## Sumário
+**Bem-vindo!**
 
-- [Visão Geral do Projeto](#visão-geral-do-projeto)
-- [Perfis de Usuário](#perfis-de-usuário)
-- [Requisitos Funcionais](#requisitos-funcionais)
-  - [RF01 - Fazer Login](#rf01---fazer-login)
-  - [RF02 - Solicitar Nova Reserva](#rf02---solicitar-nova-reserva)
-  - [RF03 - Assinar Termo de Uso](#rf03---assinar-termo-de-uso)
-  - [RF04 - Analisar Solicitações](#rf04---analisar-solicitações)
-  - [RF05 - Cancelar Reserva](#rf05---cancelar-reserva)
-  - [RF06 - Cadastrar Item](#rf06---cadastrar-item)
-  - [RF07 - Editar Item](#rf07---editar-item)
-  - [RF08 - Inativar Item](#rf08---inativar-item)
-  - [RF09 - Desativar Item](#rf09---desativar-item)
-  - [RF10 - Excluir Item](#rf10---excluir-item)
-- [Requisitos Não Funcionais](#requisitos-não-funcionais)
-  - [Requisitos de Processo](#requisitos-de-processo)
-  - [Requisitos de Produto](#requisitos-de-produto)
-  - [Usabilidade](#usabilidade)
-  - [Requisitos Externos](#requisitos-externos)
+O Reservas Acadêmicas é um sistema desenvolvido para gerenciamento e reserva de ambientes e recursos acadêmicos, oferecendo maior controle e prevenção de conflitos de agenda!
+
+Saiba mais:
+1. [Visão Geral do Projeto](Visão-Geral-do-Projeto)
+2. [Perfis de Usuário](Perfis-de-Usuário)
+3. [Requisitos Funcionais](Requisitos-Funcionais)
+4. [Requisitos Não Funcionais](Requisitos-Não-Funcionais)
