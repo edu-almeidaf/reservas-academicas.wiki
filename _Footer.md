@@ -1,1 +1,0 @@
-Vídeo explicativo: [Tema, Descrição do Sistema com RF e RNF](https://www.youtube.com/watch?v=V3s7UQ8O7CU)
