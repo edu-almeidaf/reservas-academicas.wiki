@@ -168,3 +168,34 @@ A plataforma permite consultar a disponibilidade dos recursos, solicitar e cance
 | :--- | :--- |
 | **Tecnologias Utilizadas** | <ul><li>**PHP:** utilizado no desenvolvimento da aplicação e das regras de negócio.</li><li>**MySQL:** utilizado para armazenar e organizar os dados do sistema.</li></ul> |
 | **Justificativa** | Essas tecnologias foram escolhidas por serem amplamente utilizadas no desenvolvimento web, possuírem boa integração entre si e oferecerem estabilidade e facilidade de manutenção. |
+
+---
+
+# Impacto Esperado
+
+A implementação do sistema **Reservas Acadêmicas** visa modernizar o fluxo de gerenciamento de espaços físicos e equipamentos da instituição, substituindo processos manuais por uma plataforma centralizada. Os principais impactos esperados dividem-se em três pilares:
+
+### 1. Otimização Administrativa e Prevenção de Conflitos
+- **Fim dos Choques de Horário:** A validação automática de disponibilidade do sistema impede que um mesmo laboratório, computador ou auditório seja reservado por pessoas diferentes no mesmo momento.
+- **Auditoria e Rastreabilidade:** Com o registro das ações e o aceite obrigatório do Termo de Uso (RF03), a equipe técnica ganha controle total sobre quem utilizou o recurso e o status de conservação pós-uso.
+- **Centralização de Dados:** Substituição de controle por planilhas ou papel por um painel digital unificado para aprovação e gestão rápida.
+
+### 2. Autonomia para a Comunidade Acadêmica
+- **Consultas em Tempo Real:** Discentes e docentes ganham a capacidade de verificar a disponibilidade de um ambiente e solicitar reservas de qualquer dispositivo, reduzindo a necessidade de deslocamento físico até os técnicos responsáveis.
+- **Transparência no Processo:** Os solicitantes podem acompanhar o status da sua reserva (pendente, aprovada ou rejeitada) e recebem feedback claro do sistema.
+
+### 3. Sustentabilidade e Segurança
+- **Digitalização:** Redução drástica do uso de papel para formulação de requerimentos e assinaturas de responsabilidade.
+- **Privacidade (LGPD):** Autenticação segura atrelada aos perfis da instituição, garantindo que os dados dos usuários sejam mantidos sob sigilo e acessados apenas conforme a hierarquia de permissões.
+
+---
+
+# Uso de Inteligência Artificial (Entrega 1)
+
+Durante o planejamento e estruturação da primeira entrega do projeto, a utilização de Inteligência Artificial foi restrita ao apoio na configuração do ambiente de versionamento (GitHub) e na padronização visual da documentação na Wiki, não havendo geração de código-fonte de software nesta etapa.
+
+| Ferramenta | Finalidade | Exemplo de Prompt Utilizado | Resultado Obtido |
+| :--- | :--- | :--- | :--- |
+| **Gemini** | Orientação sobre gestão de repositórios no GitHub (permissões de equipe, commits e PRs). | *"Eu quero criar um projeto no github, onde eu quero que 2 colegas da faculdade tenham acesso para mexer nesse repositório como uma equipe, sem precisar fazer fork. Como eu faço isso?"* | Configuração adequada da equipe como colaboradores diretos e resolução de bloqueios de commit na branch principal. |
+| **Gemini** | Formatação da documentação em Markdown para a Wiki do GitHub e geração de menus de navegação (Sidebar). | *"Modifique essa estrutura de página para que o markdown contenha uma tabela para cada requisito, organizando melhor o texto"* | Documentação dos Requisitos Funcionais e Não Funcionais padronizada em tabelas, e criação de uma barra de navegação lateral customizada e funcional para a Wiki. |
+| **Gemini** | Estruturação de tabelas HTML para a apresentação da equipe. | *"É necessário criar a página dedicada Mantenedores.md contendo nome completo, foto de perfil e link para o GitHub de cada integrante. Como posso melhorar a página?"* | Tabela responsiva com fotos de perfil arredondadas importadas automaticamente das URLs do GitHub dos membros da equipe. |
