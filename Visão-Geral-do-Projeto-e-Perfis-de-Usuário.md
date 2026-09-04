@@ -1,3 +1,5 @@
+## Vídeo Explicativo: [https://www.youtube.com/watch?v=V3s7UQ8O7CU](https://www.youtube.com/watch?v=V3s7UQ8O7CU)
+
 ## Visão Geral do Projeto
 
 O **Reservas Acadêmicas** é um sistema para gerenciamento e reserva de ambientes e recursos acadêmicos, como salas, laboratórios, auditórios, bancadas, computadores e equipamentos.
