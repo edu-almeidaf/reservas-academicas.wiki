@@ -31,6 +31,6 @@ A modelagem dos fluxos de atividades do sistema demonstra os seguintes impactos 
 - **Controle Granular de Ambientes:** Ao selecionar um local, o sistema verifica as subdivisões vinculadas, permitindo que o usuário escolha reservar "uma ou mais Subdivisões, ou Local Inteiro".
 - **Eficiência para Rotinas Semestrais:** Docentes e técnicos contam com um fluxo específico para "Iniciar Nova Reserva Recorrente". Isso permite selecionar dias da semana específicos e estabelecer uma data inicial e final, poupando o trabalho de criar reservas individuais para aulas e laboratórios regulares.
 
-# Uso de Inteligência Artificial (Entrega 2)
+## Uso de Inteligência Artificial (Entrega 2)
 
 Não foi utilizado inteligência artificial nessa etapa.
