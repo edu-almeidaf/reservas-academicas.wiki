@@ -15,3 +15,22 @@ O Reservas Acadêmicas se concentrará em 3 atividades principais: a reserva ún
 
 ### Aprovação de reservas
 <img width="1407" height="731" alt="image" src="https://github.com/user-attachments/assets/d9568832-6623-4aa9-97ca-0a6e78ba0895" />
+
+## Impacto Esperado
+
+A modelagem dos fluxos de atividades do sistema demonstra os seguintes impactos esperados na automação e organização institucional:
+
+### 1. Automação e Prevenção de Conflitos de Agenda
+- **Validação de Disponibilidade:** O sistema verifica automaticamente os horários disponíveis para a data ou para os dias selecionados logo após a escolha do usuário.
+- **Bloqueio de Choques Múltiplos:** Há uma etapa condicional automatizada que avalia se "Há Choque de Reserva Simultânea" antes de permitir a criação definitiva da solicitação de reserva. Se houver conflito, o sistema avisa o usuário em vez de registrar a reserva.
+
+### 2. Agilidade e Regras Rígidas de Aprovação
+- **Prevenção de Solicitações Travadas (SLA):** O processo estabelece a definição de um período máximo de resposta para a avaliação da reserva. Caso o docente ou técnico não defira ou indefira a tempo e o prazo seja ultrapassado, o sistema executa a ação de "Indeferir a Reserva Automaticamente".
+
+### 3. Flexibilidade na Alocação de Recursos
+- **Controle Granular de Ambientes:** Ao selecionar um local, o sistema verifica as subdivisões vinculadas, permitindo que o usuário escolha reservar "uma ou mais Subdivisões, ou Local Inteiro".
+- **Eficiência para Rotinas Semestrais:** Docentes e técnicos contam com um fluxo específico para "Iniciar Nova Reserva Recorrente". Isso permite selecionar dias da semana específicos e estabelecer uma data inicial e final, poupando o trabalho de criar reservas individuais para aulas e laboratórios regulares.
+
+# Uso de Inteligência Artificial (Entrega 2)
+
+Não foi utilizado inteligência artificial nessa etapa.
