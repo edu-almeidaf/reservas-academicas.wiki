@@ -11,7 +11,7 @@ O Reservas Acadêmicas se concentrará em 3 atividades principais: a reserva ún
 <img width="1922" height="722" alt="Flux backend jpg" src="https://github.com/user-attachments/assets/629cf8e3-3e3d-4585-96ab-a86312be5e22" />
 
 ### Reserva múltipla de ambiente:
-<img width="1922" height="2352" alt="reserva-recorrente" src="https://github.com/user-attachments/assets/ee858973-066a-4dc4-93b9-1ea0f0a65b63" />
+<img width="1154" height="760" alt="image" src="https://github.com/user-attachments/assets/4caed617-f94b-4a12-ad3a-3b797fdbf1b7" />
 
 ### Aprovação de reservas
 <img width="1407" height="731" alt="image" src="https://github.com/user-attachments/assets/d9568832-6623-4aa9-97ca-0a6e78ba0895" />
