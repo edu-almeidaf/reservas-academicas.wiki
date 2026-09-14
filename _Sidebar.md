@@ -6,4 +6,5 @@
   - [Requisitos Funcionais](Descrição#requisitos-funcionais)
   - [Requisitos Não Funcionais](Descrição#requisitos-não-funcionais)
   - [Requisitos Técnicos](Descrição#requisitos-técnicos)
+- [Diagrama de Atividades](Diagrama-de-Atividades)
 - [Mantenedores](Mantenedores)
