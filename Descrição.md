@@ -60,114 +60,120 @@ A plataforma permite consultar a disponibilidade dos recursos, solicitar e cance
 
 | Identificador | RF08 |
 | :--- | :--- |
-| **Nome** | Inativar Item |
-| **Descrição** | Permite suspender temporariamente a disponibilidade de um ambiente ou recurso para novas reservas, mantendo seu histórico de utilização. |
+| **Nome** | Alterar Status do Recurso (Ativar/Inativar) |
+| **Descrição** | Permite ao técnico suspender ou reativar a disponibilidade de um ambiente ou equipamento para novas reservas, preservando o histórico de uso. |
 | **Atores** | Técnicos. |
 
 | Identificador | RF09 |
 | :--- | :--- |
-| **Nome** | Desativar Item |
-| **Descrição** | Permite retirar permanentemente um ambiente ou recurso da disponibilidade para novas reservas, preservando seu histórico no sistema. |
+| **Nome** | Excluir Recurso |
+| **Descrição** | Permite ao técnico remover permanentemente do sistema um ambiente ou equipamento que nunca tenha sido utilizado em uma reserva. |
 | **Atores** | Técnicos. |
 
 | Identificador | RF10 |
 | :--- | :--- |
-| **Nome** | Excluir Item |
-| **Descrição** | Permite remover definitivamente um ambiente ou recurso que nunca tenha sido utilizado em uma reserva. |
-| **Atores** | Técnicos. |
+| **Nome** | Consultar Disponibilidade e Agenda de Reservas |
+| **Descrição** | O sistema deve permitir que discentes, docentes e técnicos consultem a disponibilidade de ambientes, subdivisões e equipamentos através de uma grade de horários, exibindo períodos livres e ocupados em tempo real. |
+| **Atores** | Discentes, Docentes e Técnicos. |
+
+---
+
+## Regras de Negócio (RN)
+
+| Identificador | Detalhes da Regra |
+| :--- | :--- |
+| **RN01** | **Antecedência para solicitação de reserva:** As solicitações de reserva devem respeitar os prazos mínimos e máximos de antecedência definidos no regulamento institucional. |
+| **RN02** | **Prioridade entre solicitantes:** Em caso de conflito entre solicitações de reserva para o mesmo ambiente e período, o sistema deve aplicar a ordem de prioridade entre os perfis de usuários definida no regulamento institucional. |
+| **RN03** | **Permissões de utilização dos ambientes:** O sistema deve restringir a solicitação de determinados ambientes aos perfis autorizados conforme as regras estabelecidas no regulamento institucional. |
 
 ---
 
 ## Requisitos Não Funcionais
 
-### Requisitos de Processo
+### Desempenho e Disponibilidade
 
 | Identificador | RNF01 |
-| :--- | :--- |
-| **Nome** | Desenvolvimento |
-| **Descrição** | O sistema será desenvolvido utilizando uma abordagem ágil e iterativa, permitindo a evolução gradual das funcionalidades e ajustes baseados no feedback dos usuários. |
-
-### Requisitos de Produto
-
-#### Desempenho e Disponibilidade
-
-| Identificador | RNF02 |
 | :--- | :--- |
 | **Nome** | Tempo de Resposta |
 | **Descrição** | As consultas de disponibilidade e as operações de confirmação de reserva devem apresentar tempo de resposta inferior a 3 segundos em condições normais de conexão. |
 
-| Identificador | RNF03 |
+| Identificador | RNF02 |
 | :--- | :--- |
-| **Nome** | Concorrência |
-| **Descrição** | O sistema deve suportar múltiplos usuários realizando consultas e solicitações simultaneamente, principalmente durante períodos de maior demanda, como o início do semestre letivo. |
+| **Nome** | Suporte à Carga Concorrente |
+| **Descrição** | O sistema deve suportar no mínimo 200 requisições simultâneas de consulta e solicitação de reserva mantendo o tempo de resposta estabelecido no RNF01. |
 
-| Identificador | RNF04 |
+| Identificador | RNF03 |
 | :--- | :--- |
 | **Nome** | Disponibilidade |
 | **Descrição** | O sistema deve apresentar disponibilidade mínima de 99%, exceto durante períodos de manutenção programada. |
 
-#### Segurança
+### Segurança
 
-| Identificador | RNF05 |
+| Identificador | RNF04 |
 | :--- | :--- |
 | **Nome** | Autenticação Institucional |
 | **Descrição** | O sistema deve, preferencialmente, permitir integração com serviços institucionais de autenticação, como LDAP ou Active Directory, utilizando as credenciais acadêmicas já existentes. |
 
-| Identificador | RNF06 |
+| Identificador | RNF05 |
 | :--- | :--- |
 | **Nome** | Controle de Acesso |
 | **Descrição** | O sistema deve implementar controle de acesso baseado em perfis de usuário, garantindo que funcionalidades administrativas sejam acessíveis apenas por usuários autorizados. |
 
-| Identificador | RNF07 |
+| Identificador | RNF06 |
 | :--- | :--- |
 | **Nome** | Auditoria |
 | **Descrição** | Ações críticas, como aprovação, rejeição, cancelamento e exclusão de recursos, devem gerar registros de auditoria contendo o usuário responsável, data, horário e ação realizada. |
 
 ### Usabilidade
 
-| Identificador | RNF08 |
+| Identificador | RNF07 |
 | :--- | :--- |
 | **Nome** | Responsividade |
 | **Descrição** | A interface deve se adaptar a diferentes tamanhos de tela, permitindo o uso do sistema em computadores, tablets e smartphones sem perda significativa de funcionalidade. |
 
-| Identificador | RNF09 |
+| Identificador | RNF08 |
 | :--- | :--- |
 | **Nome** | Identidade Visual |
 | **Descrição** | A interface deve seguir o manual de identidade visual da instituição, incluindo padrões de cores, tipografia, logotipos e demais elementos definidos pela UTFPR. |
 
-| Identificador | RNF10 |
+| Identificador | RNF09 |
 | :--- | :--- |
 | **Nome** | Feedback do Sistema |
 | **Descrição** | O sistema deve apresentar mensagens claras e imediatas para informar o resultado das ações realizadas pelo usuário.<br><br>**Exemplos:**<br><ul><li>Reserva solicitada com sucesso.</li><li>Reserva cancelada com sucesso.</li><li>Horário indisponível para reserva.</li><li>Antecedência mínima não respeitada.</li></ul> |
 
-| Identificador | RNF11 |
+| Identificador | RNF10 |
 | :--- | :--- |
 | **Nome** | Acessibilidade |
 | **Descrição** | O sistema deve seguir, sempre que possível, as diretrizes de acessibilidade da WCAG e oferecer compatibilidade com tecnologias assistivas. Também poderá integrar ferramentas de acessibilidade, como o VLibras. |
 
 ### Requisitos Externos
 
-| Identificador | RNF12 |
+| Identificador | RNF11 |
 | :--- | :--- |
 | **Nome** | Conformidade com a LGPD |
 | **Descrição** | O tratamento de dados pessoais deve estar em conformidade com a Lei Geral de Proteção de Dados (LGPD), garantindo segurança, privacidade e utilização adequada das informações dos usuários. |
 
-| Identificador | RNF13 |
+| Identificador | RNF12 |
 | :--- | :--- |
-| **Nome** | Regimento Institucional |
-| **Descrição** | As regras de negócio relacionadas a prazos, prioridades, permissões e utilização dos ambientes devem estar de acordo com os regulamentos internos da instituição. |
+| **Nome** | Conformidade com o Regulamento Institucional |
+| **Descrição** | O sistema deve estar em conformidade com as regras estabelecidas no regulamento institucional, especialmente quanto à utilização e à reserva dos ambientes institucionais. |
 
-| Identificador | RNF14 |
+| Identificador | RNF13 |
 | :--- | :--- |
 | **Nome** | Compatibilidade |
 | **Descrição** | O sistema deve ser compatível com versões atuais dos principais navegadores:<br><ul><li>Google Chrome</li><li>Mozilla Firefox</li><li>Microsoft Edge</li><li>Safari</li></ul> |
 
-## Requisitos Técnicos
+---
+
+## Requisitos Técnicos e Processo
 
 | Categoria | Detalhes |
 | :--- | :--- |
-| **Tecnologias Utilizadas** | <ul><li>**PHP:** utilizado no desenvolvimento da aplicação e das regras de negócio.</li><li>**MySQL:** utilizado para armazenar e organizar os dados do sistema.</li></ul> |
-| **Justificativa** | Essas tecnologias foram escolhidas por serem amplamente utilizadas no desenvolvimento web, possuírem boa integração entre si e oferecerem estabilidade e facilidade de manutenção. |
+| **Front-end** | HTML5, CSS3 e **Tailwind CSS** para o desenvolvimento da interface de usuário responsiva. |
+| **Back-end e Regras de Negócio** | **PHP** utilizado no desenvolvimento da aplicação de servidor. |
+| **Banco de Dados** | **MySQL** como sistema gerenciador de banco de dados relacional para armazenar e organizar os dados. |
+| **Infraestrutura e Implantação** | **Docker** para a padronização dos ambientes de desenvolvimento e implantação através de conteinerização. |
+| **Metodologia de Processo** | O sistema será desenvolvido utilizando uma **abordagem ágil e iterativa**, permitindo a evolução gradual das funcionalidades e ajustes baseados no feedback contínuo. |
 
 ---
 
