@@ -10,9 +10,7 @@ O modelo de banco de dados foi projetado e normalizado para suportar as funciona
 Dados de domínio como perfis de usuário, status, categorias de ambientes e categorias de reserva foram extraídos para tabelas próprias (`profiles`, `reservation_statuses`, `resource_categories`, `reservation_categories`). O modelo suporta **reservas recorrentes** através do desmembramento das datas na tabela `reservation_schedules`, permite a alocação granular através da tabela `subdivisions`, e gerencia o fluxo de aprovação e tempo de resposta registrando a data de criação (`created_at`), o status e a `justification` diretamente nas solicitações.
 
 ## Modelo
-<img width="1764" height="702" alt="Untitled" src="https://github.com/user-attachments/assets/8d79d451-40b1-4f44-83b6-4c7af6c64537" />
-
-
+<img width="1290" height="907" alt="image" src="https://github.com/user-attachments/assets/dfcbc3fb-5d98-407d-9947-5c08abedf9d2" />
 
 ---
 
