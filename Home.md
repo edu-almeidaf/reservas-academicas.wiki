@@ -5,4 +5,5 @@ O Reservas Acadêmicas é um sistema desenvolvido para gerenciamento e reserva d
 Saiba mais:
 1. [Descrição](Descrição)
 2. [Diagrama de Atividades](Diagrama-de-Atividades)
-3. [Mantenedores](Mantenedores)
+3. [Modelo do Banco de Dados](Modelo-do-Banco-de-Dados)
+4. [Mantenedores](Mantenedores)
