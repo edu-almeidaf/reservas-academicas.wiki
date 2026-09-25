@@ -23,8 +23,8 @@ A modelagem do banco foi estruturada especificamente para viabilizar as lógicas
 ### Reserva Recorrente
 Para suportar o fluxo de "Iniciar Nova Reserva Recorrente" (múltiplas datas e dias da semana), o banco separa a "Capa da Solicitação" dos seus "Horários". Uma única requisição (motivo, usuário, recurso) é salva na tabela `reservations`. Simultaneamente, todos os dias e horários selecionados geram múltiplos registros na tabela `reservation_schedules`, vinculados via `reservation_id`. Isso permite agrupar dezenas de datas em uma única solicitação, exigindo do aprovador apenas uma única ação de deferimento.
 
-### Solicitação com Subdivisões e Conflitos
-O fluxo de solicitação permite que o usuário selecione "uma ou mais Subdivisões, ou Local Inteiro". O banco suporta isso nativamente através da tabela associativa (pivot) `reservation_subdivision`, que permite atrelar múltiplas `subdivisions` a uma única `reservations`. Além disso, a verificação de "Choque de Reserva Simultânea" é viabilizada pelo cruzamento das datas/horários na tabela `reservation_schedules` com os recursos/subdivisões solicitados, bloqueando a inserção em caso de conflito temporal.
+### Solicitação com Subdivisões e Orientador
+O fluxo apresenta um desvio condicional onde discentes são obrigados a "Selecionar um Responsável Orientador". No banco, isso é resolvido com a coluna advisor_id na tabela reservations, que atua como uma segunda chave estrangeira para a tabela users. O campo é flexível (permite nulos no banco para atender docentes e técnicos), mas a restrição de preenchimento obrigatório para discentes é assegurada pelas regras de negócio no back-end (PHP). A tabela pivot reservation_subdivision resolve a seleção de locais parciais, e o cruzamento com reservation_schedules previne choques simultâneos.
 
 ### Fluxo de Aprovação e SLA
 O processo de "Deferir ou Indeferir" pelo responsável é sustentado pela atualização do `status` (Enum) na tabela `reservations`. O diagrama prevê que o responsável deve "Justificar" em caso de indeferimento; o banco prevê isso através da coluna `justification` (do tipo text), que atua de forma opcional durante a criação, mas é preenchida pelo *back-end* na recusa.
@@ -54,7 +54,7 @@ Os atributos do banco refletirão os seguintes componentes nos formulários do s
 - **file:** `resource_images.file_path` (upload de arquivos de imagem do ambiente).
 
 ### Campos de Seleção
-- **select:** Dropdowns para selecionar chaves estrangeiras, como a categoria do ambiente (`resources.resource_category_id`) e a categoria da reserva (`reservations.reservation_category_id`).
+- **select**: Dropdowns para selecionar chaves estrangeiras, como a categoria do ambiente (resources.resource_category_id), a categoria da reserva (reservations.reservation_category_id), e o professor orientador (reservations.advisor_id, listando usuários com perfil docente).
 - **checkbox:** Opções múltiplas utilizadas na interface para a seleção associativa das partes de um ambiente (tabela pivot `reservation_subdivision`) e dias da semana recorrentes.
 - **radio:** Escolha única utilizada para o cadastro do perfil do usuário (`users.profile`), decisão do status de aprovação (`reservations.status`) e alternância de ativação de recursos (`resources.active`, `subdivisions.active`).
 
