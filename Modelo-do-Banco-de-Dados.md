@@ -20,13 +20,13 @@ Para garantir a consistência e integridade, o banco restringe valores aceitos e
 
 A modelagem do banco foi estruturada especificamente para viabilizar as lógicas mapeadas nos diagramas de atividades do projeto:
 
-### Diagrama de Atividade 1 (Reserva Recorrente)
+### Reserva Recorrente
 Para suportar o fluxo de "Iniciar Nova Reserva Recorrente" (múltiplas datas e dias da semana), o banco separa a "Capa da Solicitação" dos seus "Horários". Uma única requisição (motivo, usuário, recurso) é salva na tabela `reservations`. Simultaneamente, todos os dias e horários selecionados geram múltiplos registros na tabela `reservation_schedules`, vinculados via `reservation_id`. Isso permite agrupar dezenas de datas em uma única solicitação, exigindo do aprovador apenas uma única ação de deferimento.
 
-### Diagrama de Atividade 2 (Solicitação com Subdivisões e Conflitos)
+### Solicitação com Subdivisões e Conflitos
 O fluxo de solicitação permite que o usuário selecione "uma ou mais Subdivisões, ou Local Inteiro". O banco suporta isso nativamente através da tabela associativa (pivot) `reservation_subdivision`, que permite atrelar múltiplas `subdivisions` a uma única `reservations`. Além disso, a verificação de "Choque de Reserva Simultânea" é viabilizada pelo cruzamento das datas/horários na tabela `reservation_schedules` com os recursos/subdivisões solicitados, bloqueando a inserção em caso de conflito temporal.
 
-### Diagrama de Atividade 3 (Fluxo de Aprovação e SLA)
+### Fluxo de Aprovação e SLA
 O processo de "Deferir ou Indeferir" pelo responsável é sustentado pela atualização do `status` (Enum) na tabela `reservations`. O diagrama prevê que o responsável deve "Justificar" em caso de indeferimento; o banco prevê isso através da coluna `justification` (do tipo text), que atua de forma opcional durante a criação, mas é preenchida pelo *back-end* na recusa.
 
 ---
