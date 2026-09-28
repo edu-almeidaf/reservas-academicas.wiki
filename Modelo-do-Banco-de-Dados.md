@@ -1,7 +1,7 @@
 # Modelo do Banco de Dados
 
 ## 1. Vídeo Explicativo
-*(Insira aqui o link do seu vídeo no YouTube com a apresentação clara e estruturada do modelo)*
+[https://youtu.be/ryt-n5FjzaQ](https://youtu.be/ryt-n5FjzaQ)
 
 ## 2. Diagrama do Banco de Dados
 O modelo de banco de dados foi projetado e normalizado para suportar as funcionalidades essenciais e os fluxos de processos do sistema **Reservas Acadêmicas**.
