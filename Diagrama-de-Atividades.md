@@ -8,13 +8,13 @@
 O Reservas Acadêmicas se concentrará em 3 atividades principais: a reserva única de ambiente ou subdivisão, reserva múltipla de ambiente e aprovação de reservas.
 
 ### Reserva única de ambiente ou subdivisão:
-<img width="1058" height="749" alt="image" src="https://github.com/user-attachments/assets/9e4a8d2f-f932-47b4-a9e9-14e436d83c89" />
+<img width="1646" height="628" alt="imagem" src="https://github.com/user-attachments/assets/a614134a-aed9-47e3-98b4-8ffeeb7231d4" />
 
 ### Reserva múltipla de ambiente:
-<img width="1154" height="760" alt="image" src="https://github.com/user-attachments/assets/4caed617-f94b-4a12-ad3a-3b797fdbf1b7" />
+<img width="1649" height="424" alt="imagem" src="https://github.com/user-attachments/assets/2bb7a15c-ed73-40c0-9265-b9a133a0e297" />
 
 ### Aprovação de reservas
-<img width="1122" height="774" alt="image" src="https://github.com/user-attachments/assets/ec8f5409-8b55-4943-bc0c-27d150b8684b" />
+<img width="1476" height="626" alt="imagem" src="https://github.com/user-attachments/assets/953c2a69-7659-4bda-9b8e-c4cf71752ee9" />
 
 
 ## Impacto Esperado
@@ -23,7 +23,7 @@ A modelagem dos fluxos de atividades do sistema demonstra os seguintes impactos 
 
 ### 1. Automação e Prevenção de Conflitos de Agenda
 - **Validação de Disponibilidade:** O sistema verifica automaticamente os horários disponíveis para a data ou para os dias selecionados logo após a escolha do usuário.
-- **Bloqueio de Choques Múltiplos:** Há uma etapa condicional automatizada que avalia se "Há Choque de Reserva Simultânea" antes de permitir a criação definitiva da solicitação de reserva. Se houver conflito, o sistema avisa o usuário em vez de registrar a reserva.
+- **Bloqueio de Choques Múltiplos:** Há uma etapa condicional automatizada que avalia se há um "Choque de Reserva Simultânea" antes de permitir a criação definitiva da solicitação de reserva. Se houver conflito, o sistema avisa o usuário em vez de registrar a reserva e retoma as etapas.
 
 ### 2. Agilidade e Regras Rígidas de Aprovação
 - **Prevenção de Solicitações Travadas (SLA):** O processo estabelece a definição de um período máximo de resposta para a avaliação da reserva. Caso o docente ou técnico não defira ou indefira a tempo e o prazo seja ultrapassado, o sistema executa a ação de "Indeferir a Reserva Automaticamente".
