@@ -8,13 +8,13 @@
 O Reservas Acadêmicas se concentrará em 3 atividades principais: a reserva única de ambiente ou subdivisão, reserva múltipla de ambiente e aprovação de reservas.
 
 ### Reserva única de ambiente ou subdivisão:
-<img width="1726" height="648" alt="imagem" src="https://github.com/user-attachments/assets/ff2d3045-e422-4589-8b98-60cedc03b3d5" />
+<img width="1443" height="803" alt="imagem" src="https://github.com/user-attachments/assets/23af4e61-c5c0-41b6-9bea-817de3aea19e" />
 
 ### Reserva múltipla de ambiente:
-<img width="1727" height="431" alt="imagem" src="https://github.com/user-attachments/assets/6b990979-87bf-4c82-8228-3fe267b4905c" />
+<img width="1443" height="624" alt="imagem" src="https://github.com/user-attachments/assets/944b9893-34e7-43b3-be13-2533311bbac9" />
 
 ### Aprovação de reservas
-<img width="1545" height="646" alt="imagem" src="https://github.com/user-attachments/assets/91f32c21-efba-4cae-b9fc-137279678fa9" />
+<img width="1288" height="739" alt="imagem" src="https://github.com/user-attachments/assets/80925cb0-75e0-4ec5-b4dd-b9e9e0884646" />
 
 
 ## Impacto Esperado
