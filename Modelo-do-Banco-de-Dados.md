@@ -5,7 +5,8 @@
 
 ## 2. Diagrama do Banco de Dados
 O modelo de banco de dados foi projetado e normalizado para suportar as funcionalidades essenciais e os fluxos de processos do sistema **Reservas Acadêmicas**.
-<img width="1179" height="963" alt="Copy of Untitled Diagram (4)" src="https://github.com/user-attachments/assets/86be8ffc-cc66-49d6-b72c-af54bcfb237c" />
+
+<img width="1544" height="1046" alt="Untitled" src="https://github.com/user-attachments/assets/d69333e6-eb96-451e-9dab-01efdbbf88e5" />
 
 
 ### Domínios e Valores Restritos (Enums)
