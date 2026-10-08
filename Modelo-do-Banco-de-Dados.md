@@ -6,30 +6,36 @@
 ## 2. Diagrama do Banco de Dados
 O modelo de banco de dados foi projetado e normalizado para suportar as funcionalidades essenciais e os fluxos de processos do sistema **Reservas Acadêmicas**.
 
-<img width="1544" height="1046" alt="Untitled" src="https://github.com/user-attachments/assets/d69333e6-eb96-451e-9dab-01efdbbf88e5" />
+<img width="1211" height="807" alt="imagem" src="https://github.com/user-attachments/assets/a5c9c2fe-f1c6-405f-ba7b-a40f29043011" />
 
 
 ### Domínios e Valores Restritos (Enums)
-Para garantir a consistência e integridade, o banco restringe valores aceitos em campos críticos através do tipo `ENUM`:
+
+Para garantir a consistência e integridade dos dados, o banco de dados restringe os valores aceites em campos críticos através do tipo `ENUM`:
+
 | Campo | Tabela | Valores Permitidos | Finalidade |
 | :--- | :--- | :--- | :--- |
-| **`profile`** | `users` | `discente`, `docente`, `tecnico` | Define a hierarquia de acesso e as permissões de solicitação e aprovação. |
-| **`status`** | `reservations` | `pendente`, `deferido`, `indeferido` | Controla o ciclo de vida da solicitação (toda nova reserva nasce como `pendente`). |
+| `profile` | `users` | `discente`, `docente`, `tecnico` | Define a hierarquia de acesso e as permissões de solicitação e aprovação. |
+| `status` | `reservations` | `pendente`, `deferido`, `indeferido`, `cancelado` | Controla o ciclo de vida da solicitação (toda nova reserva nasce como `pendente`). |
 
 ---
 
-## 3. Suporte aos Diagramas de Atividades
+### 3. Suporte aos Diagramas de Atividades
 
-A modelagem do banco foi estruturada especificamente para viabilizar as lógicas mapeadas nos diagramas de atividades do projeto:
+A modelagem do banco de dados foi estruturada especificamente para viabilizar as lógicas mapeadas nos diagramas de atividades do projeto:
 
-### Reserva Recorrente
-Para suportar o fluxo de "Iniciar Nova Reserva Recorrente" (múltiplas datas e dias da semana), o banco separa a "Capa da Solicitação" dos seus "Horários". Uma única requisição (motivo, usuário, recurso) é salva na tabela `reservations`. Simultaneamente, todos os dias e horários selecionados geram múltiplos registros na tabela `reservation_schedules`, vinculados via `reservation_id`. Isso permite agrupar dezenas de datas em uma única solicitação, exigindo do aprovador apenas uma única ação de deferimento.
+#### Reserva Recorrente
+Para suportar o fluxo de **"Iniciar Nova Reserva Recorrente"** (múltiplas datas e dias da semana), o banco separa a *"Capa da Solicitação"* dos seus *"Horários"*:
+* Uma única requisição (com motivo, utilizador e recurso) é registada na tabela `reservations`.
+* Simultaneamente, todos os dias e horários selecionados geram múltiplos registos na tabela `reservation_schedules`, vinculados via `reservation_id`.
 
-### Solicitação com Subdivisões e Orientador
-O fluxo apresenta um desvio condicional onde discentes são obrigados a "Selecionar um Responsável Orientador". No banco, isso é resolvido com a coluna advisor_id na tabela reservations, que atua como uma segunda chave estrangeira para a tabela users. O campo é flexível (permite nulos no banco para atender docentes e técnicos), mas a restrição de preenchimento obrigatório para discentes é assegurada pelas regras de negócio no back-end (PHP). A tabela pivot reservation_subdivision resolve a seleção de locais parciais, e o cruzamento com reservation_schedules previne choques simultâneos.
+Isso permite agrupar dezenas de datas numa única solicitação, exigindo do aprovador apenas uma única ação de deferimento ou indeferimento.
 
-### Fluxo de Aprovação e SLA
-O processo de "Deferir ou Indeferir" pelo responsável é sustentado pela atualização do `status` (Enum) na tabela `reservations`. O diagrama prevê que o responsável deve "Justificar" em caso de indeferimento; o banco prevê isso através da coluna `justification` (do tipo text), que atua de forma opcional durante a criação, mas é preenchida pelo *back-end* na recusa.
+#### Solicitação com Subdivisões e Orientador
+O fluxo apresenta um desvio condicional onde os discentes são obrigados a **"Selecionar um Responsável Orientador"**:
+* No banco de dados, isto é resolvido através da coluna `advisor_id` na tabela `reservations`, que atua como uma segunda chave estrangeira (`FK`) para a tabela `users`.
+* O campo é flexível (permite valores nulos no banco para atender a solicitações de docentes e técnicos), mas a obrigatoriedade de preenchimento para discentes é assegurada pelas regras de negócio no *back-end* (PHP).
+* A tabela *pivot* `reservation_subdivision` resolve a seleção de locais parciais, enquanto o cruzamento com `reservation_schedules` previne choque de horários simultâneos.
 
 ---
 
