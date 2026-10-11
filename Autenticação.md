@@ -292,4 +292,3 @@ por um aplicativo autenticador.
     corrigido para `epic/**`.
 - **Decisões do time, não da ferramenta:** usar Bootstrap 5 no lugar do Tailwind, restringir o cadastro público a
   discentes e docentes, fazer o logout por POST e não alterar o framework nesta entrega.
-- **Responsabilidade:** todos os integrantes conhecem o código entregue e podem explicar as decisões na apresentação.
