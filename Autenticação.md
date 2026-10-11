@@ -126,8 +126,6 @@ a comprovam) da identidade de uma segunda parte envolvida em um protocolo."
 **No projeto:** o sistema (uma parte) obtém a garantia de quem é o usuário (a outra parte) pela evidência da senha,
 conferida em `User::authenticate()` com `password_verify`.
 
-O livro também está na bibliografia de uma disciplina da UTFPR (Fundamentos em Segurança da Informação, PPGCC).
-
 ### 2. Autenticação × autorização
 
 **Livro:** MENEZES et al. *Handbook of Applied Cryptography*. Cap. 10, **p. 387**, seção 10.1, "(iii) Applications of
@@ -323,18 +321,3 @@ Fontes complementares (especificações e documentação oficial):
 5. **Prompt:** "Escreva os testes de aceitação do fluxo de autenticação para discente, docente e técnico"
    **Resultado:** Cests com `#[Examples]` por perfil para acesso sem login, login inválido e válido, logout, bloqueio
    entre perfis e cadastro.
-
-### Análise crítica do time
-
-- **Nenhum código entrou sem revisão:** cada PR teve o diff revisado pelo autor e aprovado por outro membro, e só
-  entrou com os testes, o PHPCS e o PHPStan passando no CI.
-- **Validação além dos testes:** os fluxos foram conferidos no navegador com os três usuários do populate (login,
-  senha errada, "Sair", acesso às áreas dos outros perfis, cadastro com POST forjado).
-- **Ajustes sobre o que a IA gerou:**
-  - a ordem das validações do `User` foi conferida, porque o `addError` sobrescreve a mensagem do mesmo atributo;
-  - os testes de controller precisaram limpar as mensagens flash entre os casos, e os testes de aceitação precisaram
-    de ajustes na seleção do perfil no formulário e nos tipos exigidos pelo PHPStan;
-  - a regra de proteção das branches no GitHub foi revisada: o padrão `epic/` não protegia a `epic/autenticacao` e foi
-    corrigido para `epic/**`.
-- **Decisões do time, não da ferramenta:** usar Bootstrap 5 no lugar do Tailwind, restringir o cadastro público a
-  discentes e docentes, fazer o logout por POST e não alterar o framework nesta entrega.
