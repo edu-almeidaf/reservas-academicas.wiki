@@ -93,6 +93,151 @@ de novo. Depois, acesse [http://localhost](http://localhost).
 ./run phpstan
 ```
 
+## Conceitos e Referências
+
+Resumo dos conceitos de autenticação aplicados nesta entrega, cada um com uma referência de livro. As traduções dos
+trechos são livres.
+
+| # | Conceito | Referência |
+|---|----------|------------|
+| 1 | Definição de autenticação | Menezes et al., *Handbook of Applied Cryptography*, p. 386 |
+| 2 | Autenticação × autorização | Menezes et al., *Handbook of Applied Cryptography*, p. 387; Anderson, *Security Engineering*, p. 207 |
+| 3 | Cookies e sessões | Kurose e Ross, *Redes de computadores e a internet*, cap. 2; Manual do PHP |
+| 4 | Sessão × JWT × HTTP Authentication | Anderson, *Security Engineering*, p. 140; RFC 7519; RFC 7617 |
+| 5 | Papel do middleware | Fowler, *Padrões de arquitetura de aplicações corporativas*, cap. 14 |
+| 6 | Outros tipos de autenticação | Menezes et al., *Handbook of Applied Cryptography*, p. 387 |
+| 7 | 2FA | Anderson, *Security Engineering*, p. 93 |
+
+### 1. Autenticação
+
+Autenticação é o processo de **comprovar a identidade** de quem acessa o sistema.
+
+> "Entity authentication is the process whereby one party is assured (through acquisition of corroborative evidence)
+> of the identity of a second party involved in a protocol [...]" (MENEZES et al., 1996, p. 386)
+
+*Tradução:* autenticação é o processo pelo qual uma parte obtém a garantia, por meio de evidências, da identidade da
+outra parte.
+
+**No sistema:** o usuário informa o e-mail acadêmico e a senha. O sistema busca o usuário pelo e-mail e confere a
+senha contra o hash salvo no banco (`password_verify`). Se a evidência confere, o usuário está autenticado.
+
+### 2. Autenticação × autorização
+
+A **autenticação** responde "quem é você?". A **autorização** responde "o que você pode acessar?". A identificação
+existe justamente para permitir o controle de acesso:
+
+> "One of the primary purposes of identification is to facilitate access control to a resource, when an access
+> privilege is linked to a particular identity [...]" (MENEZES et al., 1996, p. 387)
+
+> "Its function is to control which principals (persons, processes, machines, . . .) have access to which resources
+> in the system [...]" (ANDERSON, 2020, p. 207)
+
+**No sistema:** o login autentica. A autorização vem do **perfil** do usuário (`discente`, `docente` ou `tecnico`):
+os middlewares `student`, `teacher` e `admin` só deixam cada perfil abrir a sua área. Um discente autenticado
+continua **sem autorização** para abrir a Área Administrativa e volta para a própria área com a mensagem
+"Você não tem permissão para acessar essa página".
+
+### 3. Cookies e sessões
+
+O HTTP não guarda estado: cada requisição é independente. A **sessão** guarda os dados do usuário no servidor, e um
+**cookie** leva até o navegador só o identificador dessa sessão (Kurose e Ross tratam disso no capítulo 2, na seção
+sobre cookies).
+
+> "IDs de sessão normalmente são enviados ao navegador através de cookies de sessão e o ID é usado para recuperar
+> dados da sessão existente." (Manual do PHP)
+
+**No sistema:**
+1. `session_start()` cria a sessão e envia o cookie `PHPSESSID`.
+2. No login, o sistema grava apenas o `id` do usuário em `$_SESSION['user']['id']`.
+3. Nas requisições seguintes, o navegador reenvia o cookie, e o sistema recupera o usuário pelo `id`.
+4. No login e no logout, o ID da sessão é trocado (`session_regenerate_id`), o que protege contra *session fixation*.
+
+### 4. Sessão × JWT × HTTP Authentication
+
+Na sessão, o **servidor guarda o estado**. Já em métodos baseados em tokens, o servidor pode não guardar estado
+nenhum:
+
+> "[...] optimised to enable servers to be stateless, so they scale well for modern web services."
+> (ANDERSON, 2020, p. 140)
+
+> "JSON Web Token (JWT) is a compact, URL-safe means of representing claims to be transferred between two parties."
+> (RFC 7519)
+
+> "[...] the "Basic" Hypertext Transfer Protocol (HTTP) authentication scheme, which transmits credentials as
+> user-id/password pairs, encoded using Base64." (RFC 7617)
+
+| | Sessão + cookie (usado no sistema) | JWT | HTTP Basic |
+|---|---|---|---|
+| Onde ficam os dados | No servidor | Dentro do token, assinado | Não há sessão: usuário e senha vão em toda requisição |
+| O navegador envia | Só o ID da sessão | O token (cabeçalho `Authorization: Bearer`) | `Authorization: Basic` + usuário:senha em Base64 |
+| Servidor guarda estado | Sim | Não | Não |
+| Logout | Simples: a sessão é encerrada no servidor | Difícil: o token vale até expirar | Não existe de fato |
+| Indicado para | Aplicações web tradicionais | APIs e sistemas distribuídos | Casos simples, sempre com HTTPS |
+
+A sessão foi escolhida por ser uma aplicação web tradicional, renderizada no servidor, com logout imediato.
+
+### 5. Middleware
+
+Em uma aplicação web, várias verificações se repetem em toda requisição. O padrão **Front Controller** centraliza o
+tratamento das requisições:
+
+> "A controller that handles all requests for a Web site." / "In a complex Web site there are many similar things you
+> need to do when handling a request." (FOWLER, 2006, cap. 14)
+
+O **middleware** é a camada que executa essas verificações **antes** do controller, podendo barrar a requisição.
+
+**No sistema:**
+- Toda URL passa por `public/index.php` e pelo roteador (o front controller).
+- O middleware `auth` exige login; os middlewares `student`, `teacher` e `admin` exigem login **e** o perfil.
+- `Route::middleware('auth')->group(...)` aplica o middleware a todas as rotas do grupo, sem repetir a verificação em
+  cada controller.
+- Sem login, o middleware registra a mensagem "Você deve estar logado para acessar essa página" e redireciona para o
+  login, e o controller nem chega a executar.
+
+### 6. Outros tipos de autenticação
+
+Além da senha, existem outras formas de comprovar a identidade, divididas em três categorias:
+
+> "Entity authentication techniques may be divided into three main categories [...]: 1. something known [...]
+> 2. something possessed [...] 3. something inherent (to a human individual)." (MENEZES et al., 1996, p. 387)
+
+| Categoria | Exemplos |
+|-----------|----------|
+| Algo que se **sabe** | Senha, PIN (usado no sistema) |
+| Algo que se **possui** | Celular com código, token físico, cartão com chip, certificado digital |
+| Algo que se **é** | Biometria: digital, rosto, voz |
+
+Também existem formas **delegadas**, como login social (Google) e diretórios institucionais (LDAP/AD), uma evolução
+possível para o login com e-mail acadêmico.
+
+### 7. Autenticação de dois fatores (2FA)
+
+O 2FA combina **dois fatores de categorias diferentes**, por exemplo a senha (algo que se sabe) e um código no celular
+(algo que se possui). Se a senha vazar, ela sozinha não basta para entrar.
+
+> "[...] for important accounts – such as banking and email itself – standard practice is now to use a second factor."
+> (ANDERSON, 2020, p. 93)
+
+Na mesma página, o autor cita uma pesquisa do Google segundo a qual o código por SMS barra todas as tentativas
+automáticas de adivinhar senhas, 96% do phishing em massa e 76% dos ataques direcionados.
+
+O sistema ainda não tem 2FA. Uma evolução possível é pedir, depois da senha, um código enviado ao e-mail ou gerado
+por um aplicativo autenticador.
+
+### Referências
+
+- ANDERSON, Ross. **Security Engineering**: a guide to building dependable distributed systems. 3. ed. Indianapolis:
+  Wiley, 2020. Disponível em: https://www.cl.cam.ac.uk/~rja14/book.html.
+- FOWLER, Martin. **Padrões de arquitetura de aplicações corporativas**. Porto Alegre: Bookman, 2006.
+- KUROSE, James F.; ROSS, Keith W. **Redes de computadores e a internet**: uma abordagem top-down. 6. ed. São Paulo:
+  Pearson, 2013.
+- MENEZES, Alfred J.; VAN OORSCHOT, Paul C.; VANSTONE, Scott A. **Handbook of Applied Cryptography**. Boca Raton:
+  CRC Press, 1996. Disponível em: https://cacr.uwaterloo.ca/hac/.
+- JONES, M.; BRADLEY, J.; SAKIMURA, N. **RFC 7519**: JSON Web Token (JWT). IETF, 2015.
+- RESCHKE, J. **RFC 7617**: The 'Basic' HTTP Authentication Scheme. IETF, 2015.
+- PHP. **Manual do PHP**: Sessões — uso básico. Disponível em:
+  https://www.php.net/manual/pt_BR/session.examples.basic.php.
+
 ## Uso de Inteligência Artificial
 
 ### Ferramentas utilizadas
