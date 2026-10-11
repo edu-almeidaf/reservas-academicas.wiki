@@ -3,4 +3,4 @@
 - [Diagrama de Atividades](Diagrama-de-Atividades)
 - [Modelo do Banco de Dados](Modelo-do-Banco-de-Dados)
 - [Mantenedores](Mantenedores)
-- [Entrega 4.1 — Autenticação](Entrega-4.1-—-Autenticação)
+- [Autenticação](Autenticação)
