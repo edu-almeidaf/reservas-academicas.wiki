@@ -95,146 +95,192 @@ de novo. Depois, acesse [http://localhost](http://localhost).
 
 ## Conceitos e Referências
 
-Resumo dos conceitos de autenticação aplicados nesta entrega, cada um com uma referência de livro. As traduções dos
-trechos são livres.
+Conceitos de autenticação aplicados nesta entrega, cada um com uma referência de livro: o trecho, a tradução, a página
+e como o conceito aparece no projeto. As traduções são livres. As páginas do *Handbook of Applied Cryptography* e do
+*Security Engineering* seguem a numeração impressa dos PDFs disponibilizados pelos autores.
 
-| # | Conceito | Referência |
-|---|----------|------------|
-| 1 | Definição de autenticação | Menezes et al., *Handbook of Applied Cryptography*, p. 386 |
-| 2 | Autenticação × autorização | Menezes et al., *Handbook of Applied Cryptography*, p. 387; Anderson, *Security Engineering*, p. 207 |
-| 3 | Cookies e sessões | Kurose e Ross, *Redes de computadores e a internet*, cap. 2; Manual do PHP |
-| 4 | Sessão × JWT × HTTP Authentication | Anderson, *Security Engineering*, p. 140; RFC 7519; RFC 7617 |
-| 5 | Papel do middleware | Fowler, *Padrões de arquitetura de aplicações corporativas*, cap. 14 |
-| 6 | Outros tipos de autenticação | Menezes et al., *Handbook of Applied Cryptography*, p. 387 |
-| 7 | 2FA | Anderson, *Security Engineering*, p. 93 |
+### Resumo
 
-### 1. Autenticação
+| # | Conceito | Livro | Página |
+|---|----------|-------|--------|
+| 1 | Definição de autenticação | Menezes et al., *Handbook of Applied Cryptography* | p. 386 |
+| 2 | Autenticação × autorização | Menezes et al., *Handbook of Applied Cryptography* (+ Anderson, p. 207) | p. 387 |
+| 3 | Cookies e sessões | Kurose e Ross, *Redes de computadores e a internet* (+ Manual do PHP) | cap. 2 |
+| 4 | Sessão × outros métodos (JWT, tokens) | Anderson, *Security Engineering* (+ RFC 7519) | p. 140 |
+| 5 | Papel do middleware | Fowler, *Padrões de arquitetura de aplicações corporativas* | cap. 14 |
+| 6 | Outros tipos de autenticação | Menezes et al., *Handbook of Applied Cryptography* | p. 387 |
+| 7 | O que é 2FA e por que importa | Anderson, *Security Engineering* | p. 93 |
 
-Autenticação é o processo de **comprovar a identidade** de quem acessa o sistema.
+
+### 1. Definição de autenticação
+
+**Livro:** MENEZES; VAN OORSCHOT; VANSTONE. *Handbook of Applied Cryptography*. Cap. 10, **p. 386**, Definição 10.1.
+PDF do capítulo: https://cacr.uwaterloo.ca/hac/about/chap10.pdf
 
 > "Entity authentication is the process whereby one party is assured (through acquisition of corroborative evidence)
-> of the identity of a second party involved in a protocol [...]" (MENEZES et al., 1996, p. 386)
+> of the identity of a second party involved in a protocol [...]"
 
-*Tradução:* autenticação é o processo pelo qual uma parte obtém a garantia, por meio de evidências, da identidade da
-outra parte.
+**Tradução:** "Autenticação de entidade é o processo pelo qual uma parte obtém a garantia (por meio de evidências que
+a comprovam) da identidade de uma segunda parte envolvida em um protocolo."
 
-**No sistema:** o usuário informa o e-mail acadêmico e a senha. O sistema busca o usuário pelo e-mail e confere a
-senha contra o hash salvo no banco (`password_verify`). Se a evidência confere, o usuário está autenticado.
+**No projeto:** o sistema (uma parte) obtém a garantia de quem é o usuário (a outra parte) pela evidência da senha,
+conferida em `User::authenticate()` com `password_verify`.
+
+O livro também está na bibliografia de uma disciplina da UTFPR (Fundamentos em Segurança da Informação, PPGCC).
 
 ### 2. Autenticação × autorização
 
-A **autenticação** responde "quem é você?". A **autorização** responde "o que você pode acessar?". A identificação
-existe justamente para permitir o controle de acesso:
+**Livro:** MENEZES et al. *Handbook of Applied Cryptography*. Cap. 10, **p. 387**, seção 10.1, "(iii) Applications of
+identification protocols".
 
 > "One of the primary purposes of identification is to facilitate access control to a resource, when an access
-> privilege is linked to a particular identity [...]" (MENEZES et al., 1996, p. 387)
+> privilege is linked to a particular identity [...]"
 
-> "Its function is to control which principals (persons, processes, machines, . . .) have access to which resources
-> in the system [...]" (ANDERSON, 2020, p. 207)
+**Tradução:** "Um dos principais propósitos da identificação é viabilizar o controle de acesso a um recurso, quando um
+privilégio de acesso está ligado a uma identidade específica."
 
-**No sistema:** o login autentica. A autorização vem do **perfil** do usuário (`discente`, `docente` ou `tecnico`):
-os middlewares `student`, `teacher` e `admin` só deixam cada perfil abrir a sua área. Um discente autenticado
-continua **sem autorização** para abrir a Área Administrativa e volta para a própria área com a mensagem
-"Você não tem permissão para acessar essa página".
+**Complemento**, com a definição de controle de acesso: ANDERSON. *Security Engineering*. 3. ed. Cap. 6, **p. 207**.
+PDF do capítulo: https://www.cl.cam.ac.uk/~rja14/Papers/SEv3-ch06.pdf
+
+> "Its function is to control which principals (persons, processes, machines, . . .) have access to which resources in
+> the system [...]"
+
+**Tradução:** "Sua função é controlar quais entidades (pessoas, processos, máquinas...) têm acesso a quais recursos do
+sistema."
+
+**No projeto:**
+- **Autenticação** = "quem é você?": o login (`AuthenticationsController::authenticate` + `Auth::login`).
+- **Autorização** = "o que você pode acessar?": o privilégio ligado à identidade é o **perfil**
+  (`discente`/`docente`/`tecnico`), e o controle de acesso são os middlewares `student`, `teacher` e `admin`
+  (`AuthorizeProfile`). Um discente autenticado continua **sem autorização** para abrir `/admin`.
 
 ### 3. Cookies e sessões
 
-O HTTP não guarda estado: cada requisição é independente. A **sessão** guarda os dados do usuário no servidor, e um
-**cookie** leva até o navegador só o identificador dessa sessão (Kurose e Ross tratam disso no capítulo 2, na seção
-sobre cookies).
+**Livro:** KUROSE; ROSS. *Redes de computadores e a internet*. Cap. 2 (camada de aplicação), seção "Interação
+usuário-servidor: cookies".
 
-> "IDs de sessão normalmente são enviados ao navegador através de cookies de sessão e o ID é usado para recuperar
-> dados da sessão existente." (Manual do PHP)
+**Documentação oficial do PHP:**
+Manual do PHP, "Sessões — uso básico": https://www.php.net/manual/pt_BR/session.examples.basic.php
 
-**No sistema:**
-1. `session_start()` cria a sessão e envia o cookie `PHPSESSID`.
-2. No login, o sistema grava apenas o `id` do usuário em `$_SESSION['user']['id']`.
-3. Nas requisições seguintes, o navegador reenvia o cookie, e o sistema recupera o usuário pelo `id`.
-4. No login e no logout, o ID da sessão é trocado (`session_regenerate_id`), o que protege contra *session fixation*.
+> "Sessões são uma forma simples de armazenar dados para usuários individuais usando um ID de sessão único. [...] IDs
+> de sessão normalmente são enviados ao navegador através de cookies de sessão e o ID é usado para recuperar dados da
+> sessão existente."
 
-### 4. Sessão × JWT × HTTP Authentication
+**No projeto:**
+1. O HTTP não guarda estado entre requisições.
+2. O `session_start()` (em `config/bootstrap.php`) cria a sessão e envia o cookie `PHPSESSID` com o ID.
+3. O navegador reenvia esse cookie em toda requisição.
+4. Os dados (`$_SESSION['user']['id']`) ficam **no servidor**; o navegador só guarda o ID.
+5. No login e no logout, `session_regenerate_id(true)` troca o ID, contra *session fixation*.
 
-Na sessão, o **servidor guarda o estado**. Já em métodos baseados em tokens, o servidor pode não guardar estado
-nenhum:
+### 4. Sessão × outros métodos (tokens/JWT e HTTP Authentication)
 
-> "[...] optimised to enable servers to be stateless, so they scale well for modern web services."
-> (ANDERSON, 2020, p. 140)
+**Livro:** ANDERSON. *Security Engineering*. 3. ed. Cap. 4, **p. 140**, ao tratar de OAuth e tokens de acesso.
+PDF do capítulo: https://www.cl.cam.ac.uk/~rja14/Papers/SEv3-ch04.pdf
+
+> "[...] the details are tied up with how cookies and web redirects operate and optimised to enable servers to be
+> stateless, so they scale well for modern web services."
+
+**Tradução:** "[...] os detalhes estão ligados ao funcionamento dos cookies e dos redirecionamentos web, e são
+otimizados para permitir que os servidores não guardem estado, escalando bem para serviços web modernos."
+
+**Definição de JWT (especificação oficial):** RFC 7519, Abstract: https://www.rfc-editor.org/rfc/rfc7519
 
 > "JSON Web Token (JWT) is a compact, URL-safe means of representing claims to be transferred between two parties."
-> (RFC 7519)
 
-> "[...] the "Basic" Hypertext Transfer Protocol (HTTP) authentication scheme, which transmits credentials as
-> user-id/password pairs, encoded using Base64." (RFC 7617)
+**HTTP Basic Authentication (especificação oficial):** RFC 7617, Abstract: https://www.rfc-editor.org/rfc/rfc7617
 
-| | Sessão + cookie (usado no sistema) | JWT | HTTP Basic |
+> "This document defines the "Basic" Hypertext Transfer Protocol (HTTP) authentication scheme, which transmits
+> credentials as user-id/password pairs, encoded using Base64."
+
+**Comparação:**
+
+| | Sessão + cookie (o projeto) | JWT | HTTP Basic |
 |---|---|---|---|
-| Onde ficam os dados | No servidor | Dentro do token, assinado | Não há sessão: usuário e senha vão em toda requisição |
-| O navegador envia | Só o ID da sessão | O token (cabeçalho `Authorization: Bearer`) | `Authorization: Basic` + usuário:senha em Base64 |
-| Servidor guarda estado | Sim | Não | Não |
-| Logout | Simples: a sessão é encerrada no servidor | Difícil: o token vale até expirar | Não existe de fato |
-| Indicado para | Aplicações web tradicionais | APIs e sistemas distribuídos | Casos simples, sempre com HTTPS |
+| Onde ficam os dados | No servidor (`$_SESSION`) | Dentro do token (*claims* assinadas) | Não há sessão: as credenciais vão em toda requisição |
+| O que o navegador envia | Só o ID (`PHPSESSID`) | O token (geralmente no cabeçalho `Authorization: Bearer ...`) | `Authorization: Basic <usuário:senha em Base64>` |
+| Servidor guarda estado? | Sim (*stateful*) | Não (*stateless*) | Não |
+| Logout | Fácil: apaga a sessão no servidor | Difícil: o token vale até expirar | Não existe de verdade (o navegador guarda as credenciais) |
+| Bom para | Aplicações web tradicionais (como esta) | APIs e vários servidores | Casos simples, sempre com HTTPS (Base64 não é criptografia) |
 
-A sessão foi escolhida por ser uma aplicação web tradicional, renderizada no servidor, com logout imediato.
+### 5. Papel do middleware
 
-### 5. Middleware
+**Livro:** FOWLER. *Padrões de arquitetura de aplicações corporativas*. Cap. 14, padrão **Front Controller**.
+Resumo do padrão no site do autor:
+https://martinfowler.com/eaaCatalog/frontController.html
 
-Em uma aplicação web, várias verificações se repetem em toda requisição. O padrão **Front Controller** centraliza o
-tratamento das requisições:
+> "A controller that handles all requests for a Web site."
+>
+> "In a complex Web site there are many similar things you need to do when handling a request."
 
-> "A controller that handles all requests for a Web site." / "In a complex Web site there are many similar things you
-> need to do when handling a request." (FOWLER, 2006, cap. 14)
+**Tradução:** "Um controlador que trata todas as requisições de um site." / "Em um site complexo, há muitas coisas
+parecidas que você precisa fazer ao tratar uma requisição."
 
-O **middleware** é a camada que executa essas verificações **antes** do controller, podendo barrar a requisição.
+**No projeto:**
+- O **front controller** é o `public/index.php` com o `Router`: toda URL passa por ele.
+- As "coisas parecidas" feitas em toda requisição, como verificar o login e o perfil, ficam nos **middlewares**
+  (`Authenticate`, `AuthorizeStudent`, `AuthorizeTeacher`, `AuthorizeAdmin`), que rodam **antes** do controller e
+  podem barrar a requisição (flash + redirect + `exit`).
+- `Route::middleware('auth')->group(...)` pendura o middleware em todas as rotas do grupo, sem repetir a verificação
+  em cada controller.
 
-**No sistema:**
-- Toda URL passa por `public/index.php` e pelo roteador (o front controller).
-- O middleware `auth` exige login; os middlewares `student`, `teacher` e `admin` exigem login **e** o perfil.
-- `Route::middleware('auth')->group(...)` aplica o middleware a todas as rotas do grupo, sem repetir a verificação em
-  cada controller.
-- Sem login, o middleware registra a mensagem "Você deve estar logado para acessar essa página" e redireciona para o
-  login, e o controller nem chega a executar.
+### 6. Outros tipos de autenticação além de e-mail e senha
 
-### 6. Outros tipos de autenticação
-
-Além da senha, existem outras formas de comprovar a identidade, divididas em três categorias:
+**Livro:** MENEZES et al. *Handbook of Applied Cryptography*. Cap. 10, **p. 387**, seção 10.1, "(ii) Basis of
+identification".
 
 > "Entity authentication techniques may be divided into three main categories [...]: 1. something known [...]
-> 2. something possessed [...] 3. something inherent (to a human individual)." (MENEZES et al., 1996, p. 387)
+> 2. something possessed [...] 3. something inherent (to a human individual)."
 
-| Categoria | Exemplos |
-|-----------|----------|
-| Algo que se **sabe** | Senha, PIN (usado no sistema) |
-| Algo que se **possui** | Celular com código, token físico, cartão com chip, certificado digital |
-| Algo que se **é** | Biometria: digital, rosto, voz |
+**Tradução:** "As técnicas de autenticação podem ser divididas em três categorias: 1. algo que se **sabe** (senha,
+PIN); 2. algo que se **possui** (cartão com chip, gerador de senhas); 3. algo **inerente** à pessoa (biometria:
+assinatura, digital, voz, retina)."
 
-Também existem formas **delegadas**, como login social (Google) e diretórios institucionais (LDAP/AD), uma evolução
-possível para o login com e-mail acadêmico.
+**No projeto:** usa só a primeira categoria (senha). Outros exemplos para citar:
+- **Algo que possui:** token físico, código no celular, certificado digital.
+- **Algo inerente:** digital, reconhecimento facial.
+- **Delegada:** login social (Google), LDAP/AD (a wiki cita LDAP/AD como desejável para o login acadêmico).
 
-### 7. Autenticação de dois fatores (2FA)
+### 7. O que é 2FA e por que importa
 
-O 2FA combina **dois fatores de categorias diferentes**, por exemplo a senha (algo que se sabe) e um código no celular
-(algo que se possui). Se a senha vazar, ela sozinha não basta para entrar.
+**Livro:** ANDERSON. *Security Engineering*. 3. ed. Cap. 3, **p. 93**.
+PDF do capítulo: https://www.cl.cam.ac.uk/~rja14/Papers/SEv3-ch03.pdf
 
-> "[...] for important accounts – such as banking and email itself – standard practice is now to use a second factor."
-> (ANDERSON, 2020, p. 93)
+> "[...] for important accounts – such as banking and email itself – standard practice is now to use a second factor.
+> This is typically a code sent to your phone by SMS, or better still using an app [...]"
+>
+> "Google research shows that SMSs stop all bulk password guessing by bots, 96% of bulk phishing and 76% of targeted
+> attacks."
 
-Na mesma página, o autor cita uma pesquisa do Google segundo a qual o código por SMS barra todas as tentativas
-automáticas de adivinhar senhas, 96% do phishing em massa e 76% dos ataques direcionados.
+**Tradução:** "Para contas importantes, como banco e o próprio e-mail, a prática padrão hoje é usar um segundo fator,
+normalmente um código enviado ao celular por SMS ou, melhor ainda, por um aplicativo." / "Uma pesquisa do Google
+mostra que o SMS barra todas as tentativas automáticas de adivinhar senhas, 96% do phishing em massa e 76% dos
+ataques direcionados."
 
-O sistema ainda não tem 2FA. Uma evolução possível é pedir, depois da senha, um código enviado ao e-mail ou gerado
-por um aplicativo autenticador.
+**No projeto:** 2FA é combinar **dois fatores de categorias diferentes** (conceito 6), por exemplo a senha (algo que
+se sabe) e um código no celular (algo que se possui). Se a senha vazar, ela sozinha não basta. O projeto ainda não tem
+2FA; uma evolução possível é adotá-lo, por exemplo com um código enviado por e-mail após a senha.
 
-### Referências
 
-- ANDERSON, Ross. **Security Engineering**: a guide to building dependable distributed systems. 3. ed. Indianapolis:
-  Wiley, 2020. Disponível em: https://www.cl.cam.ac.uk/~rja14/book.html.
-- FOWLER, Martin. **Padrões de arquitetura de aplicações corporativas**. Porto Alegre: Bookman, 2006.
-- KUROSE, James F.; ROSS, Keith W. **Redes de computadores e a internet**: uma abordagem top-down. 6. ed. São Paulo:
-  Pearson, 2013.
-- MENEZES, Alfred J.; VAN OORSCHOT, Paul C.; VANSTONE, Scott A. **Handbook of Applied Cryptography**. Boca Raton:
-  CRC Press, 1996. Disponível em: https://cacr.uwaterloo.ca/hac/.
-- JONES, M.; BRADLEY, J.; SAKIMURA, N. **RFC 7519**: JSON Web Token (JWT). IETF, 2015.
-- RESCHKE, J. **RFC 7617**: The 'Basic' HTTP Authentication Scheme. IETF, 2015.
+### Referências (ABNT)
+
+ANDERSON, Ross. **Security Engineering**: a guide to building dependable distributed systems. 3. ed. Indianapolis:
+Wiley, 2020. Disponível em: https://www.cl.cam.ac.uk/~rja14/book.html.
+
+FOWLER, Martin. **Padrões de arquitetura de aplicações corporativas**. Porto Alegre: Bookman, 2006.
+
+KUROSE, James F.; ROSS, Keith W. **Redes de computadores e a internet**: uma abordagem top-down. 6. ed. São Paulo:
+Pearson, 2013.
+
+MENEZES, Alfred J.; VAN OORSCHOT, Paul C.; VANSTONE, Scott A. **Handbook of Applied Cryptography**. Boca Raton: CRC
+Press, 1996. Disponível em: https://cacr.uwaterloo.ca/hac/.
+
+Fontes complementares (especificações e documentação oficial):
+
+- JONES, M.; BRADLEY, J.; SAKIMURA, N. **RFC 7519**: JSON Web Token (JWT). IETF, 2015. Disponível em:
+  https://www.rfc-editor.org/rfc/rfc7519.
+- RESCHKE, J. **RFC 7617**: The 'Basic' HTTP Authentication Scheme. IETF, 2015. Disponível em:
+  https://www.rfc-editor.org/rfc/rfc7617.
 - PHP. **Manual do PHP**: Sessões — uso básico. Disponível em:
   https://www.php.net/manual/pt_BR/session.examples.basic.php.
 
