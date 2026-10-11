@@ -32,7 +32,7 @@ acadêmico e a senha e é levado para a área do seu perfil. Cada área só pode
 
 ## Pull Request Principal
 
-_link da PR `epic/autenticacao` → `main`_
+[#14 — feat(auth): entrega 4.1 — autenticação com áreas por perfil](https://github.com/edu-almeidaf/reservas-academicas/pull/14) (`epic/autenticacao` → `main`)
 
 PRs internas da entrega (todas para a branch `epic/autenticacao`):
 
