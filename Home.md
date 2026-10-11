@@ -7,4 +7,4 @@ Saiba mais:
 2. [Diagrama de Atividades](Diagrama-de-Atividades)
 3. [Modelo do Banco de Dados](Modelo-do-Banco-de-Dados)
 4. [Mantenedores](Mantenedores)
-5. [Entrega 4.1 — Autenticação](Entrega-4.1-—-Autenticação)
+5. [Autenticação](Autenticação)
