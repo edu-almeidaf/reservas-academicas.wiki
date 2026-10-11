@@ -169,7 +169,7 @@ A plataforma permite consultar a disponibilidade dos recursos, solicitar e cance
 
 | Categoria | Detalhes |
 | :--- | :--- |
-| **Front-end** | HTML5, CSS3 e **Tailwind CSS** para o desenvolvimento da interface de usuário responsiva. |
+| **Front-end** | HTML5, CSS3 e **Bootstrap 5** para o desenvolvimento da interface de usuário responsiva. |
 | **Back-end e Regras de Negócio** | **PHP** utilizado no desenvolvimento da aplicação de servidor. |
 | **Banco de Dados** | **MySQL** como sistema gerenciador de banco de dados relacional para armazenar e organizar os dados. |
 | **Infraestrutura e Implantação** | **Docker** para a padronização dos ambientes de desenvolvimento e implantação através de conteinerização. |
