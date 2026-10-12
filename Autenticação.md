@@ -1,4 +1,4 @@
-## Vídeo Explicativo: _a publicar_
+## Vídeo Explicativo: [https://youtu.be/OKl6rILgd1E](https://youtu.be/OKl6rILgd1E)
 
 ## Descrição Geral
 
