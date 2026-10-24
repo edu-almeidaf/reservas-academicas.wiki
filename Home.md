@@ -8,3 +8,4 @@ Saiba mais:
 3. [Modelo do Banco de Dados](Modelo-do-Banco-de-Dados)
 4. [Mantenedores](Mantenedores)
 5. [Autenticação](Autenticação)
+6. [CRUD de Reservas](CRUD-de-Reservas)

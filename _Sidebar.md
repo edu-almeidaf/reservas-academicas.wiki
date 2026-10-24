@@ -4,3 +4,4 @@
 - [Modelo do Banco de Dados](Modelo-do-Banco-de-Dados)
 - [Mantenedores](Mantenedores)
 - [Autenticação](Autenticação)
+- [CRUD de Reservas](CRUD-de-Reservas)

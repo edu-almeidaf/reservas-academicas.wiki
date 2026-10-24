@@ -84,3 +84,33 @@ A estruturação desta etapa do projeto contou com o auxílio de ferramentas de 
 | Ferramenta | Finalidade | Exemplo de Prompt | Resultado Obtido |
 | :--- | :--- | :--- | :--- |
 | **Gemini** | Conversão das regras de negócio em script DBML (Database Markup Language) para geração do diagrama. | *"Gere um código para o dbdiagram.io relacionando a tabela de reservas com uma tabela de cronogramas para suportar múltiplas datas, mantendo as chaves estrangeiras no padrão tabela_id."* | Geração ágil do script DBML respeitando as convenções de plural, *snake_case* e organização visual do diagrama Entidade-Relacionamento. |
+---
+
+## 8. Atualizações da Entrega 4.2 (CRUD de Reservas)
+
+### Remoção do horário junto com a reserva
+
+A chave estrangeira `reservation_schedules.reservation_id` passou a usar **`ON DELETE CASCADE`**. O horário faz parte
+da reserva: ao remover uma reserva, os seus horários são apagados junto, em vez de a remoção ser bloqueada por eles.
+As demais chaves estrangeiras continuam com `RESTRICT`, para que um recurso, uma categoria ou um usuário com reservas
+não possa ser apagado.
+
+### Regra de conflito de horário
+
+Uma reserva não pode ser solicitada (nem editada) se já existir outra reserva **do mesmo recurso**, na **mesma
+data**, com status `pendente` ou `deferido` e com **horário sobreposto**. Reservas `indeferido` e `cancelado` não
+ocupam o horário. Dois intervalos se sobrepõem quando cada um começa antes do fim do outro:
+
+```sql
+SELECT COUNT(*) FROM reservation_schedules s
+JOIN reservations r ON r.id = s.reservation_id
+WHERE r.resource_id = :resource_id
+  AND r.status IN ('pendente', 'deferido')
+  AND s.scheduled_date = :scheduled_date
+  AND s.start_time < :end_time
+  AND s.end_time > :start_time
+```
+
+Na edição, a própria reserva é excluída da consulta (`AND r.id <> :id`). Uma reserva que termina às 10:00 não
+conflita com outra que começa às 10:00. O índice `idx_schedule_conflict` (`scheduled_date`, `start_time`,
+`end_time`, `reservation_id`) atende essa consulta.
