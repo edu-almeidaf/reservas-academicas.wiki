@@ -9,3 +9,4 @@ Saiba mais:
 4. [Mantenedores](Mantenedores)
 5. [Autenticação](Autenticação)
 6. [CRUD de Reservas](CRUD-de-Reservas)
+7. [Galeria de Imagens](Galeria-de-Imagens)

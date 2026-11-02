@@ -114,3 +114,36 @@ WHERE r.resource_id = :resource_id
 Na edição, a própria reserva é excluída da consulta (`AND r.id <> :id`). Uma reserva que termina às 10:00 não
 conflita com outra que começa às 10:00. O índice `idx_schedule_conflict` (`scheduled_date`, `start_time`,
 `end_time`, `reservation_id`) atende essa consulta.
+
+---
+
+## 9. Atualizações da Entrega 4.3 (Galeria de Imagens)
+
+### Tabela `resource_images` (relação 1×N com `resources`)
+
+| Coluna | Tipo | Regra |
+| :--- | :--- | :--- |
+| `id` | `INT AUTO_INCREMENT` | Chave primária |
+| `resource_id` | `INT NOT NULL` | Chave estrangeira para `resources.id`, com `ON DELETE CASCADE` e índice `idx_resource_images_resource` |
+| `file_path` | `VARCHAR(255) NOT NULL` | Caminho relativo à pasta de uploads: `resources/{id do recurso}/{nome aleatório}.{jpg ou png}` |
+| `mime_type` | `VARCHAR(100) NOT NULL` | Tipo detectado pelo conteúdo do arquivo: `image/jpeg` ou `image/png` |
+
+O arquivo em si fica no disco, em `public/assets/uploads/resources/{id do recurso}/`. O tamanho máximo (2 MB) e os
+tipos aceitos são regras da aplicação, conferidas antes de gravar. Legenda e ordem das imagens não foram incluídas,
+porque a galeria não precisa delas por enquanto.
+
+### Exclusão e dependências de `resources`
+
+O que acontece com cada tabela filha quando um recurso é excluído:
+
+| Tabela | Chave estrangeira | `ON DELETE` | Efeito |
+| :--- | :--- | :--- | :--- |
+| `resource_images` | `resource_id` | `CASCADE` | As imagens são apagadas junto; a aplicação apaga os arquivos do disco depois que o banco confirma |
+| `subdivisions` | `resource_id` | `CASCADE` | As subdivisões são apagadas junto |
+| `reservations` | `resource_id` | `RESTRICT` | A exclusão é recusada se o recurso já foi usado em alguma reserva (RF09) |
+
+A aplicação confere as reservas antes de tentar excluir e mostra "Não é possível remover um recurso que já foi usado
+em reservas.", em vez de deixar o banco recusar com erro.
+
+A chave estrangeira também impede imagem para uma galeria inexistente: um `INSERT` em `resource_images` com
+`resource_id` que não existe em `resources` falha com o erro 1452 (*foreign key constraint fails*).

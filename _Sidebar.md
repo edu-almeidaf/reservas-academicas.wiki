@@ -5,3 +5,4 @@
 - [Mantenedores](Mantenedores)
 - [Autenticação](Autenticação)
 - [CRUD de Reservas](CRUD-de-Reservas)
+- [Galeria de Imagens](Galeria-de-Imagens)
