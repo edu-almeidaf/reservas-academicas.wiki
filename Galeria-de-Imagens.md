@@ -382,8 +382,8 @@ Fontes complementares (especificações e documentação oficial):
 
 ### Ferramentas utilizadas
 
-- **Claude Code** (Anthropic), usado no terminal e na extensão do VS Code, nas PRs #30 a #34 e na documentação.
-- **Codex** (OpenAI), nas PRs #27 a #29.
+- **Claude Code** (Anthropic), usado no terminal e na extensão do VS Code, em todas as PRs da entrega (#27 a #34) e
+  na documentação.
 
 ### Finalidade
 
