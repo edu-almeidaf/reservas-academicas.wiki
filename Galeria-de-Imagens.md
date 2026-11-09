@@ -1,4 +1,4 @@
-## Vídeo Explicativo: *link adicionado após a gravação*
+## Vídeo Explicativo: [https://youtu.be/VHw35Kd2ohc](https://youtu.be/VHw35Kd2ohc)
 
 ## Descrição Geral
 
