@@ -46,6 +46,14 @@ PRs internas da entrega (todas para a branch `epic/autenticacao`):
 | [#12](https://github.com/edu-almeidaf/reservas-academicas/pull/12) | test(auth): adiciona testes de aceitação do fluxo de autenticação |
 | [#13](https://github.com/edu-almeidaf/reservas-academicas/pull/13) | docs: adiciona instruções de execução e dados de acesso ao README |
 
+## Correções Posteriores
+
+Integradas direto na `main`, depois da entrega:
+
+| PR | Título |
+|----|--------|
+| [#16](https://github.com/edu-almeidaf/reservas-academicas/pull/16) | fix(auth): valida o payload do login e do cadastro e centraliza rótulos de perfil |
+
 ## Como Executar
 
 Dependências: **Docker** e **Docker Compose**, com as portas `80`, `8080` e `4444` livres.

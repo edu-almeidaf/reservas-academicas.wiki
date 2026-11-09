@@ -120,6 +120,15 @@ PRs internas da entrega (todas integradas na branch `epic/galeria-recursos`):
 | [#33](https://github.com/edu-almeidaf/reservas-academicas/pull/33) | test(resource): adiciona testes de aceitação da galeria de imagens |
 | [#34](https://github.com/edu-almeidaf/reservas-academicas/pull/34) | docs: adiciona a galeria de imagens dos recursos ao README |
 
+## Correções Posteriores
+
+Integradas direto na `main`, depois da entrega:
+
+| PR | Título |
+|----|--------|
+| [#39](https://github.com/edu-almeidaf/reservas-academicas/pull/39) | fix(resource): alinha o botão Voltar na página do recurso |
+| [#40](https://github.com/edu-almeidaf/reservas-academicas/pull/40) | fix(docker): ajusta automaticamente as permissões da pasta de uploads |
+
 ## Como Executar
 
 Dependências: **Docker** e **Docker Compose**, com as portas `80`, `8080` e `4444` livres.
@@ -152,11 +161,8 @@ de novo. Depois, acesse [http://localhost](http://localhost).
 
 ### Permissão da pasta de uploads
 
-O servidor web grava as imagens como o usuário `www-data`. Antes do primeiro envio:
-
-```
-sudo chown -R www-data:www-data public/assets/uploads
-```
+O servidor web grava as imagens como o usuário `www-data`. A permissão da pasta é ajustada automaticamente quando os
+containers sobem, então não é preciso nenhum comando manual.
 
 ### Dados de acesso
 

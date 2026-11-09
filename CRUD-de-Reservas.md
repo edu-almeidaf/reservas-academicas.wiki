@@ -73,6 +73,7 @@ PRs internas da entrega (todas integradas na branch `epic/crud-reservas`):
 | [#22](https://github.com/edu-almeidaf/reservas-academicas/pull/22) | feat(reservation): adiciona edição de reservas pendentes |
 | [#23](https://github.com/edu-almeidaf/reservas-academicas/pull/23) | feat(reservation): adiciona remoção de reservas pendentes |
 | [#24](https://github.com/edu-almeidaf/reservas-academicas/pull/24) | test(reservation): adiciona testes de aceitação do CRUD de reservas |
+| [#26](https://github.com/edu-almeidaf/reservas-academicas/pull/26) | docs: adiciona a solicitação de reservas ao README |
 
 ## Como Executar
 
