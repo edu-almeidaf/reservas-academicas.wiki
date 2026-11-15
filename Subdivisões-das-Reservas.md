@@ -129,7 +129,7 @@ O detalhamento está na página **Modelo do Banco de Dados**, seção "Atualiza�
 
 ## Pull Request Principal
 
-[#<n> — feat(reservation): entrega 4.4 — subdivisões das reservas com Ajax](https://github.com/edu-almeidaf/reservas-academicas/pull/<n>) (`epic/subdivisoes-reservas` → `main`)
+[#46 — feat(reservation): entrega 4.4 — subdivisões das reservas com Ajax](https://github.com/edu-almeidaf/reservas-academicas/pull/46) (`epic/subdivisoes-reservas` → `main`)
 
 PRs internas da entrega (todas integradas na branch `epic/subdivisoes-reservas`):
 
@@ -142,7 +142,7 @@ PRs internas da entrega (todas integradas na branch `epic/subdivisoes-reservas`)
 | [#42](https://github.com/edu-almeidaf/reservas-academicas/pull/42) | feat(reservation): adiciona visualização e remoção das subdivisões da reserva |
 | [#43](https://github.com/edu-almeidaf/reservas-academicas/pull/43) | feat(subdivision): adiciona cadastro e remoção de subdivisões com bloqueio por reservas |
 | [#44](https://github.com/edu-almeidaf/reservas-academicas/pull/44) | test(subdivision): adiciona testes de aceitação das subdivisões da reserva |
-| [#<n>](https://github.com/edu-almeidaf/reservas-academicas/pull/<n>) | docs: adiciona as subdivisões das reservas ao README |
+| [#45](https://github.com/edu-almeidaf/reservas-academicas/pull/45) | docs: adiciona as subdivisões das reservas ao README |
 
 ## Como Executar
 
