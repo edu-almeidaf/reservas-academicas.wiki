@@ -147,3 +147,97 @@ em reservas.", em vez de deixar o banco recusar com erro.
 
 A chave estrangeira também impede imagem para uma galeria inexistente: um `INSERT` em `resource_images` com
 `resource_id` que não existe em `resources` falha com o erro 1452 (*foreign key constraint fails*).
+
+---
+
+## 10. Atualizações da Entrega 4.4 (Subdivisões das Reservas)
+
+### Tabela pivô `reservation_subdivision` (relação N×N entre `reservations` e `subdivisions`)
+
+A pivô deixou de ter chave primária composta e passou a ter **`id` próprio + índice único** no par de chaves
+estrangeiras. O `Model` do framework depende de um `id` para gravar, buscar e remover registros, e o índice único
+continua impedindo a mesma ligação duas vezes, como a avaliação da Entrega 3 pede ("PK composta ou restrição
+`UNIQUE(reservation_id, subdivision_id)`").
+
+```sql
+CREATE TABLE reservation_subdivision (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    reservation_id INT NOT NULL,
+    subdivision_id INT NOT NULL,
+    UNIQUE KEY uq_reservation_subdivision (reservation_id, subdivision_id),
+    KEY idx_reservation_subdivision_subdivision (subdivision_id),
+    CONSTRAINT fk_reservation_subdivision_reservation
+        FOREIGN KEY (reservation_id) REFERENCES reservations (id)
+        ON DELETE CASCADE ON UPDATE RESTRICT,
+    CONSTRAINT fk_reservation_subdivision_subdivision
+        FOREIGN KEY (subdivision_id) REFERENCES subdivisions (id)
+        ON DELETE RESTRICT ON UPDATE RESTRICT
+) ENGINE=InnoDB;
+```
+
+| Coluna | Tipo | Regra |
+| :--- | :--- | :--- |
+| `id` | `INT AUTO_INCREMENT` | Chave primária |
+| `reservation_id` | `INT NOT NULL` | FK para `reservations.id`, `ON DELETE CASCADE` |
+| `subdivision_id` | `INT NOT NULL` | FK para `subdivisions.id`, `ON DELETE RESTRICT`, índice `idx_reservation_subdivision_subdivision` |
+| (`reservation_id`, `subdivision_id`) | — | `UNIQUE KEY uq_reservation_subdivision`: a mesma subdivisão não entra duas vezes na mesma reserva (erro 1062) |
+
+A tabela `subdivisions` não mudou: `resource_id` com `ON DELETE CASCADE`, `UNIQUE (resource_id, name)` e `active`.
+
+### `ON DELETE` de cada lado
+
+| Ao excluir... | Efeito em `reservation_subdivision` | Por quê |
+| :--- | :--- | :--- |
+| uma **reserva** | `CASCADE`: as ligações são apagadas junto | A escolha das subdivisões faz parte da reserva, como o horário |
+| uma **subdivisão** | `RESTRICT`: a exclusão é recusada se houver ligação (erro 1451) | A reserva é histórico; a aplicação confere antes e mostra "Não é possível remover uma subdivisão que já foi usada em reservas." |
+| um **recurso** sem reservas | Nada: sem reservas não há ligação; as subdivisões saem em `CASCADE` | — |
+
+Nenhuma ligação na pivô significa que a reserva é do **recurso inteiro**.
+
+### Regra de conflito por subdivisão
+
+A consulta de conflito da Entrega 4.2 ganhou uma condição. Com subdivisões escolhidas, a nova reserva só conflita com
+uma reserva existente (`r`) do mesmo recurso, data e horário se ela for do recurso inteiro ou tiver alguma subdivisão
+em comum:
+
+```sql
+AND (
+    NOT EXISTS (SELECT 1 FROM reservation_subdivision rs WHERE rs.reservation_id = r.id)
+    OR EXISTS (SELECT 1 FROM reservation_subdivision rs
+               WHERE rs.reservation_id = r.id AND rs.subdivision_id IN (:subdivision_0, :subdivision_1, ...))
+)
+```
+
+Sem subdivisões escolhidas (recurso inteiro), a condição não é acrescentada: a nova reserva conflita com qualquer
+reserva sobreposta do recurso.
+
+### Requisição Ajax das subdivisões
+
+O formulário da reserva busca as subdivisões ativas do recurso escolhido, sem recarregar a página:
+
+```
+GET /resources/{resource_id}/subdivisions
+Accept: application/json
+```
+
+| Situação | Status | Corpo |
+| :--- | :--- | :--- |
+| Recurso ativo | `200` | `{"resource": {"id", "name"}, "subdivisions": [{"id", "name"}, ...]}`, só as ativas, ordenadas por nome |
+| Recurso sem subdivisões | `200` | `"subdivisions": []` |
+| Recurso inexistente, inativo ou id não numérico | `404` | Página de erro (HTML) |
+| Sem login | `302` | Redireciona para `/login` |
+
+Exemplo:
+
+```json
+{
+  "resource": { "id": 1, "name": "Laboratório de Informática 1" },
+  "subdivisions": [
+    { "id": 1, "name": "Bancada 1" },
+    { "id": 2, "name": "Bancada 2" },
+    { "id": 3, "name": "Bancada 3" }
+  ]
+}
+```
+
+As subdivisões escolhidas são gravadas pelo formulário da reserva, no campo `reservation[subdivision_ids][]`.

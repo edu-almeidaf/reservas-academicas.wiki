@@ -10,3 +10,4 @@ Saiba mais:
 5. [Autenticação](Autenticação)
 6. [CRUD de Reservas](CRUD-de-Reservas)
 7. [Galeria de Imagens](Galeria-de-Imagens)
+8. [Subdivisões das Reservas](Subdivisões-das-Reservas)
