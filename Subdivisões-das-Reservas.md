@@ -569,8 +569,8 @@ Fontes complementares (artigo, especificações e documentação oficial):
 
 ### Ferramentas utilizadas
 
-- **Claude Code** (Anthropic), usado na extensão do VS Code, nas PRs #36 a #38, #41 e #42 e na documentação.
-- *PRs #43 e #44: ferramenta a informar pelo autor.*
+- **Claude Code** (Anthropic), usado na extensão do VS Code, em todas as PRs da entrega (#36 a #38 e #41 a #45) e na
+  documentação.
 
 ### Finalidade
 
@@ -581,9 +581,9 @@ Fontes complementares (artigo, especificações e documentação oficial):
 | Endpoint JSON | #38 | `SubdivisionsController@index`, view `index.json.php` e testes de integração e de acesso |
 | Formulário com Ajax | #41 | `reservation_subdivisions.js` com `fetch` e `async`/`await`, validação da lista no controller e testes |
 | Visualização e remoção da relação | #42 | `ReservationSubdivisionsController@destroy`, nomes das subdivisões na listagem numa consulta só e testes |
-| Gestão de subdivisões | #43 | *A informar pelo autor da PR* |
-| Testes de aceitação | #44 | *A informar pelo autor da PR* |
-| Documentação | README, PR final | Redação do README, da descrição da PR final e desta página, e levantamento das referências dos conceitos |
+| Gestão de subdivisões | #43 | `SubdivisionsController@create` e `destroy` com a validação do formulário no controller, o bloqueio por `hasReservations()` antes do `DELETE`, a seção de subdivisões na página do recurso e os testes de integração e de acesso |
+| Testes de aceitação | #44 | Cests do carregamento por Ajax (com espera pela resposta), do registro, da visualização e da remoção da relação, da gestão de subdivisões e das regras de conflito |
+| Documentação | #45, #46 | Redação do README, da descrição da PR final e desta página, e levantamento das referências dos conceitos |
 
 ### Exemplos de prompts e resultados
 
@@ -605,6 +605,15 @@ Fontes complementares (artigo, especificações e documentação oficial):
    remoção de uma subdivisão da reserva apagando só a ligação da pivô, apenas para reservas pendentes do usuário"
    **Resultado:** a remoção com a busca escopada pelo usuário e a guarda de reserva pendente, e uma consulta única para
    os nomes das subdivisões de toda a página da listagem.
+5. **Prompt:** "Na página do recurso, permita ao técnico cadastrar e remover subdivisões, validando o formulário no
+   controller e bloqueando com mensagem a remoção de uma subdivisão que já foi usada em reservas"
+   **Resultado:** o cadastro e a remoção com a busca da subdivisão pela relação do recurso (subdivisão de outro recurso
+   responde 404) e a conferência de `hasReservations()` antes do `destroy()`, para que o `RESTRICT` do banco não vire
+   um erro 500.
+6. **Prompt:** "Escreva os testes de aceitação da relação entre reservas e subdivisões, incluindo o carregamento por
+   Ajax ao trocar o recurso, sem esperas fixas"
+   **Resultado:** os Cests com `waitForElement`/`waitForText` esperando a resposta assíncrona antes de conferir a
+   página. Cada Cest novo foi rodado três vezes seguidas para garantir que os testes não eram instáveis.
 
 ### Revisão e validação
 
