@@ -226,9 +226,10 @@ SELECT r.id, s.name FROM reservations r
 ## Conceitos e Referências
 
 Conceitos aplicados nesta entrega, cada um com uma referência de livro: o trecho, a tradução, a seção e como o
-conceito aparece no projeto. As traduções são livres. Os livros principais têm acesso aberto: o *Database Design* tem
-licença Creative Commons (a edição on-line na Wikibooks tem o mesmo texto) e o *Eloquent JavaScript* (4. ed., 2024) é
-publicado gratuitamente pelo autor em https://eloquentjavascript.net/. Os trechos foram copiados das edições on-line.
+conceito aparece no projeto. As traduções são livres. Os livros têm acesso aberto: o *Database Design* tem licença
+Creative Commons (a edição on-line na Wikibooks tem o mesmo texto) e o *Eloquent JavaScript* é publicado
+gratuitamente pelo autor em https://eloquentjavascript.net/ (a 4. ed., de 2024, e a 1. ed., de 2007, usada no
+conceito 6 porque trata do `XMLHttpRequest`). Os trechos foram copiados das edições on-line.
 
 ### Resumo
 
@@ -239,7 +240,7 @@ publicado gratuitamente pelo autor em https://eloquentjavascript.net/. Os trecho
 | 3 | Ajax | Haverbeke, *Eloquent JavaScript* (+ Garrett, 2005) | cap. 18, "HTTP and Forms" |
 | 4 | Requisição síncrona × assíncrona | Haverbeke, *Eloquent JavaScript* | cap. 11, "Asynchronous Programming" |
 | 5 | JSON | Haverbeke, *Eloquent JavaScript* | cap. 4, seção "JSON" |
-| 6 | Estados da requisição (`readyState`) | Flanagan, *JavaScript: The Definitive Guide* (+ XMLHttpRequest Standard) | 6. ed., seção 18.1 |
+| 6 | Estados da requisição (`readyState`) | Haverbeke, *Eloquent JavaScript*, 1. ed. (+ XMLHttpRequest Standard) | cap. 14, "HTTP requests" |
 | 7 | `async`, *promise* e `await` | Haverbeke, *Eloquent JavaScript* | cap. 11, "Promises" e "Async functions" |
 
 ### 1. Definição conceitual de N×N
@@ -436,16 +437,37 @@ JavaScript, `response.json()` faz o caminho inverso (o equivalente ao `JSON.pars
 
 ### 6. Estados da requisição (`readyState`)
 
-**Livro:** FLANAGAN, David. *JavaScript: The Definitive Guide*. 6. ed. O'Reilly, 2011. Cap. 18, "Scripted HTTP",
-seção 18.1 "Using XMLHttpRequest", tabela "XMLHttpRequest readyState values".
+**Livro:** HAVERBEKE, Marijn. *Eloquent JavaScript*. 1. ed. 2007. Cap. 14, "HTTP requests" (texto e nota 3). Texto
+on-line: https://eloquentjavascript.net/1st_edition/chapter14.html
 
-| Constante | Valor | Significado (livro) |
-|-----------|-------|---------------------|
-| `UNSENT` | 0 | `open()` has not been called yet |
-| `OPENED` | 1 | `open()` has been called |
-| `HEADERS_RECEIVED` | 2 | Headers have been received |
-| `LOADING` | 3 | The response body is being received |
-| `DONE` | 4 | The response is complete |
+> "When the third argument to open is true, the request is set to be 'asynchronous'. This means that send will return
+> right away, while the request happens in the background. [...] A request object has a readyState property,
+> indicating the state it is in. This will become 4 when the document has been fully loaded, and have a smaller value
+> before that. To react to changes in this status, you can set the onreadystatechange property of the object to a
+> function. This function will be called every time the state changes."
+>
+> "0 ('uninitialized') is the state of the object before open is called on it. Calling open moves it to 1 ('open').
+> Calling send makes it proceed to 2 ('sent'). When the server responds, it goes to 3 ('receiving'). Finally, 4 means
+> 'loaded'."
+
+**Tradução:** "Quando o terceiro argumento do `open` é `true`, a requisição passa a ser 'assíncrona': o `send` retorna
+na hora, enquanto a requisição acontece em segundo plano. [...] O objeto da requisição tem a propriedade `readyState`,
+que indica o estado em que ele está. Ela vira 4 quando o documento foi totalmente carregado e tem um valor menor antes
+disso. Para reagir às mudanças desse estado, atribui-se uma função à propriedade `onreadystatechange`, que é chamada a
+cada mudança." / "0 ('não inicializado') é o estado do objeto antes de o `open` ser chamado. Chamar `open` o leva a 1
+('aberto'). Chamar `send` o leva a 2 ('enviado'). Quando o servidor responde, ele vai para 3 ('recebendo'). Por fim, 4
+significa 'carregado'."
+
+Os nomes do livro (de 2007) são os que os navegadores usavam na época; a especificação atual deu nomes novos aos
+mesmos cinco valores:
+
+| Valor | Livro (2007) | Especificação atual |
+|-------|--------------|---------------------|
+| 0 | uninitialized | `UNSENT` |
+| 1 | open | `OPENED` |
+| 2 | sent | `HEADERS_RECEIVED` |
+| 3 | receiving | `LOADING` |
+| 4 | loaded | `DONE` |
 
 **Especificação oficial:** WHATWG, *XMLHttpRequest Standard*, seção 3.4 "States": https://xhr.spec.whatwg.org/#states
 
@@ -547,7 +569,8 @@ async function refresh() {
 
 ### Referências (ABNT)
 
-FLANAGAN, David. **JavaScript: The Definitive Guide**. 6. ed. Sebastopol: O'Reilly Media, 2011.
+HAVERBEKE, Marijn. **Eloquent JavaScript**. 1. ed. 2007. Disponível em:
+https://eloquentjavascript.net/1st_edition/.
 
 HAVERBEKE, Marijn. **Eloquent JavaScript**: a modern introduction to programming. 4. ed. San Francisco: No Starch
 Press, 2024. Disponível em: https://eloquentjavascript.net/.
